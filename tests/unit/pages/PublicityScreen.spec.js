@@ -228,7 +228,7 @@ describe('Publicity Screen', function () {
           pageComponent
             .findComponent({ ref: 'activeBoxOfficeComponent' })
             .exists()
-        ).to.be.false;
+        ).toBeFalsy();
         expect(pageComponent.findComponent(HaveTicketsReadyScreen).exists()).to
           .be.false;
 
@@ -240,7 +240,7 @@ describe('Publicity Screen', function () {
           pageComponent
             .findComponent({ ref: 'activeBoxOfficeComponent' })
             .exists()
-        ).to.be.true;
+        ).toBeTruthy();
         expect(pageComponent.text()).to.contain(
           `Welcome to this performance of${productionName}`
         );
@@ -260,7 +260,7 @@ describe('Publicity Screen', function () {
           pageComponent
             .findComponent({ ref: 'activeBoxOfficeComponent' })
             .exists()
-        ).to.be.false;
+        ).toBeFalsy();
       }
     );
 

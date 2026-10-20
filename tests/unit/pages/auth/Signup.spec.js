@@ -20,8 +20,8 @@ describe('Signup', function () {
   });
 
   it('contains an auth box', () => {
-    expect(authBoxComponent.exists()).to.be.true;
-    expect(authBoxComponent.props('loginMode')).to.be.false;
+    expect(authBoxComponent.exists()).toBeTruthy();
+    expect(authBoxComponent.props('loginMode')).toBeFalsy();
   });
 
   it('doesnt react to switch to signup if already on signup', async () => {

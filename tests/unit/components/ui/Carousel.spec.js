@@ -202,8 +202,8 @@ describe('Carousel', function () {
     });
 
     it('has no buttons, arrows, or autoplay', () => {
-      expect(carouselComponent.find('#nextBtn').exists()).to.be.false;
-      expect(carouselComponent.find('#prevBtn').exists()).to.be.false;
+      expect(carouselComponent.find('#nextBtn').exists()).toBeFalsy();
+      expect(carouselComponent.find('#prevBtn').exists()).toBeFalsy();
       expect(carouselComponent.find('.carousel-indicator').exists()).to.be
         .false;
       expect(carouselComponent.vm.autoplayInterval).equals(null);

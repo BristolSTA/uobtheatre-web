@@ -45,7 +45,7 @@ describe('User Details', () => {
 
     await button.trigger('click');
 
-    expect(userDetailsComponent.vm.editing).to.be.true;
+    expect(userDetailsComponent.vm.editing).toBeTruthy();
     expect(userDetailsComponent.findAllComponents(TextInput)).length(2);
   });
 
@@ -75,7 +75,7 @@ describe('User Details', () => {
     it('can cancel update', async () => {
       await userDetailsComponent.findAll('button').at(3).trigger('click');
       expect(userDetailsComponent.findAllComponents(TextInput)).length(0);
-      expect(userDetailsComponent.vm.editing).to.be.false;
+      expect(userDetailsComponent.vm.editing).toBeFalsy();
     });
     it('can update their email', async () => {
       await userDetailsComponent.findAll('button').at(0).trigger('click');

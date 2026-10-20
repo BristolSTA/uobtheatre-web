@@ -6,8 +6,8 @@
     </template>
     <template #subtitle>
       <SensitiveText
-        >{{ authStore.user?.firstName
-        }}{{ authStore.user?.lastName }}</SensitiveText
+        >{{ authStore.user?.firstName }}
+        {{ authStore.user?.lastName }}</SensitiveText
       >
     </template>
     <div>

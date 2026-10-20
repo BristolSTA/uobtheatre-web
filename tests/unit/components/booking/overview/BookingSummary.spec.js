@@ -24,8 +24,9 @@ describe('Booking Summary Overview', function () {
   });
 
   it('has overview box component', () => {
-    expect(bookingSummaryOverviewComponent.findComponent(OverviewBox).exists())
-      .to.be.true;
+    expect(
+      bookingSummaryOverviewComponent.findComponent(OverviewBox).exists()
+    ).toBeTruthy();
   });
 
   it('has correct booking summary info', async () => {

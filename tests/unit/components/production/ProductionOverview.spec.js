@@ -43,13 +43,13 @@ describe('Production Overview', function () {
 
     // correct warnings
     const warnings = overviewContainer.find({ ref: 'warnings' });
-    expect(warnings.exists()).to.be.true;
+    expect(warnings.exists()).toBeTruthy();
 
     // correct medium for in person
     expect(overviewContainer.text()).to.contain('Medium: In Person Only');
 
     // correct age rating
-    expect(overviewContainer.find({ ref: 'age-rating' }).exists()).to.be.true;
+    expect(overviewContainer.find({ ref: 'age-rating' }).exists()).toBeTruthy();
     expect(overviewContainer.text()).to.contain('Ages 18+');
 
     // correct description
@@ -63,7 +63,7 @@ describe('Production Overview', function () {
 
     // correct facebook link
     const link = overviewContainer.find({ ref: 'facebook-link' });
-    expect(link.exists()).to.be.true;
+    expect(link.exists()).toBeTruthy();
     expect(link.attributes('href')).to.eq(
       'https://facebook.com/legally-ginger'
     );
@@ -101,10 +101,10 @@ describe('Production Overview', function () {
     );
 
     // no warnings
-    expect(overviewContainer.find({ ref: 'warnings' }).exists()).to.be.false;
+    expect(overviewContainer.find({ ref: 'warnings' }).exists()).toBeFalsy();
 
     // no age rating
-    expect(overviewContainer.find({ ref: 'age-rating' }).exists()).to.be.false;
+    expect(overviewContainer.find({ ref: 'age-rating' }).exists()).toBeFalsy();
 
     // no facebook link
     expect(overviewContainer.find({ ref: 'facebook-link' }).exists()).to.be
@@ -144,7 +144,7 @@ describe('Production Overview', function () {
       const productionAlertsBox = overviewContainer.find({
         ref: 'production-alert'
       });
-      expect(productionAlertsBox.exists()).to.be.true;
+      expect(productionAlertsBox.exists()).toBeTruthy();
       expect(productionAlertsBox.text()).to.contain(
         'This is an important alert.'
       );
@@ -155,7 +155,7 @@ describe('Production Overview', function () {
       const productionAlertsBox = overviewContainer.find({
         ref: 'production-alert'
       });
-      expect(productionAlertsBox.exists()).to.be.false;
+      expect(productionAlertsBox.exists()).toBeFalsy();
     });
   });
 
@@ -167,7 +167,7 @@ describe('Production Overview', function () {
       });
 
       const warnings = overviewContainer.find({ ref: 'warnings' });
-      expect(warnings.exists()).to.be.true;
+      expect(warnings.exists()).toBeTruthy();
     });
 
     it("doesn't show if there are no warnings", async () => {
@@ -177,7 +177,7 @@ describe('Production Overview', function () {
       });
 
       const warnings = overviewContainer.find({ ref: 'warnings' });
-      expect(warnings.exists()).to.be.false;
+      expect(warnings.exists()).toBeFalsy();
     });
 
     it('opens the content warning modal', async () => {
@@ -190,7 +190,7 @@ describe('Production Overview', function () {
       const warningsModal = overviewContainer.findComponent(
         ContentWarningsDisplay
       );
-      expect(warningsModal.exists()).to.be.true;
+      expect(warningsModal.exists()).toBeTruthy();
     });
   });
 

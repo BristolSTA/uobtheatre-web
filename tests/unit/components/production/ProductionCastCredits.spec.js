@@ -86,7 +86,7 @@ describe('Production Cast and Credits', function () {
     expect(castArray.at(0).text()).to.contain('Kit');
     expect(castArray.at(0).text()).to.contain('Crazy Person');
 
-    expect(castArray.at(0).find('img').exists()).to.be.true;
+    expect(castArray.at(0).find('img').exists()).toBeTruthy();
     expect(castArray.at(0).find('img').attributes('src')).to.equal(
       'http://pathto.example/profile-pic.png'
     );
@@ -95,7 +95,7 @@ describe('Production Cast and Credits', function () {
     expect(castArray.at(1).text()).to.contain('John');
     expect(castArray.at(1).text()).to.contain('Good Guy');
 
-    expect(castArray.at(1).find('img').exists()).to.be.false;
+    expect(castArray.at(1).find('img').exists()).toBeFalsy();
   });
 
   afterEach(() => {

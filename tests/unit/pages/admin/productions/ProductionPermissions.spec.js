@@ -66,8 +66,8 @@ describe('Production', function () {
   it('contains the correct components', () => {
     findComponents();
 
-    expect(adminPageComponent.exists()).to.be.true;
-    expect(permissionsAssignerComponent.exists()).to.be.true;
+    expect(adminPageComponent.exists()).toBeTruthy();
+    expect(permissionsAssignerComponent.exists()).toBeTruthy();
 
     expect(adminPageComponent.props('title')).to.eq('Edit Permissions');
   });
@@ -109,18 +109,15 @@ describe('Production', function () {
         .findAll('div#permissionInput')
         .at(index);
 
-      if (!permission.assignable) {
-        // Expect it to be a font-awesome-icon-stub element
-        expect(checkboxParent.find('font-awesome-icon-stub').exists()).to.be
-          .true;
-      } else {
-        // Expect it to be a checkbox input
-        expect(checkboxParent.find('input[type="checkbox"]').exists()).to.be
-          .true;
-        expect(
-          checkboxParent.find('input[type="checkbox"]').element.checked
-        ).toEqual(permission.value);
-      }
+      const checkbox = checkboxParent.find('input[type="checkbox"]');
+      const icon = checkboxParent.find('font-awesome-icon-stub');
+
+      expect(permission.assignable ? checkbox.exists() : icon.exists()).toBe(
+        true
+      );
+      expect(
+        permission.assignable ? checkbox.element.checked : undefined
+      ).toEqual(permission.assignable ? permission.value : undefined);
     });
   });
 
@@ -137,9 +134,9 @@ describe('Production', function () {
     expect(addNewButton.attributes('disabled')).toBeDefined();
 
     // Email Input
-    expect(emailInput.exists()).to.be.true;
+    expect(emailInput.exists()).toBeTruthy();
     expect(emailInput.attributes('type')).toEqual('email');
-    expect(emailInput.attributes.value).to.be.undefined;
+    expect(emailInput.attributes.value).toBeUndefined();
     emailInput.setValue('someone@example.org');
 
     // Click the checkbox with value 'view_bookings' in the permissionsSelect table

@@ -57,20 +57,20 @@ describe('Ticket Options', () => {
     expect(
       !seatGroupComponents.at(0).props('expanded') &&
         !seatGroupComponents.at(0).props('expanded')
-    ).to.be.true;
+    ).toBeTruthy();
 
     await seatGroupComponents.at(0).vm.$emit('select-location');
 
-    expect(seatGroupComponents.at(0).props('expanded')).to.be.true;
-    expect(seatGroupComponents.at(1).props('expanded')).to.be.false;
+    expect(seatGroupComponents.at(0).props('expanded')).toBeTruthy();
+    expect(seatGroupComponents.at(1).props('expanded')).toBeFalsy();
 
     await seatGroupComponents.at(1).vm.$emit('select-location');
-    expect(seatGroupComponents.at(0).props('expanded')).to.be.false;
-    expect(seatGroupComponents.at(1).props('expanded')).to.be.true;
+    expect(seatGroupComponents.at(0).props('expanded')).toBeFalsy();
+    expect(seatGroupComponents.at(1).props('expanded')).toBeTruthy();
 
     await seatGroupComponents.at(1).vm.$emit('select-location');
-    expect(seatGroupComponents.at(0).props('expanded')).to.be.false;
-    expect(seatGroupComponents.at(1).props('expanded')).to.be.false;
+    expect(seatGroupComponents.at(0).props('expanded')).toBeFalsy();
+    expect(seatGroupComponents.at(1).props('expanded')).toBeFalsy();
   });
 
   it('reacts to add ticket event', async () => {

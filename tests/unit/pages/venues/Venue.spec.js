@@ -87,7 +87,7 @@ describe('Venue page', function () {
       'Capacity:Max 420'
     );
 
-    expect(venuePageComponent.find('[data-test="map"]').exists()).to.be.true;
+    expect(venuePageComponent.find('[data-test="map"]').exists()).toBeTruthy();
   });
 
   describe('venue address', () => {
@@ -186,7 +186,7 @@ describe('Venue page', function () {
 
     it('displays a link to the accessibility page', async () => {
       const link = accessibilityInfoContainer.findComponent(NuxtLinkStub);
-      expect(link.exists()).to.be.true;
+      expect(link.exists()).toBeTruthy();
       expect(link.attributes('to')).to.equal(
         '/venue/anson-theatre/accessibility'
       );
@@ -198,7 +198,7 @@ describe('Venue page', function () {
     it('does not display the accessibility link when no accessibility info present', async () => {
       await mountComponent(undefined, false);
       const link = accessibilityInfoContainer.findComponent(NuxtLinkStub);
-      expect(link.exists()).to.be.false;
+      expect(link.exists()).toBeFalsy();
     });
   });
 
@@ -236,7 +236,7 @@ describe('Venue page', function () {
       latitude: null
     });
 
-    expect(venuePageComponent.find('[data-test="map"]').exists()).to.be.false;
+    expect(venuePageComponent.find('[data-test="map"]').exists()).toBeFalsy();
   });
 
   it('handles invalid venue', async () => {

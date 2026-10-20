@@ -40,7 +40,7 @@ describe('Audience Warnings Stage', () => {
     it('displays the content warnings', () => {
       expect(warningComponent.find({ ref: 'perf-warnings' }).exists()).to.be
         .true;
-      expect(warningComponent.find({ ref: 'warnings' }).exists()).to.be.true;
+      expect(warningComponent.find({ ref: 'warnings' }).exists()).toBeTruthy();
     });
 
     it('emits event on understood', () => {

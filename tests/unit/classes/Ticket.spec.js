@@ -73,17 +73,17 @@ describe('Ticket Class', () => {
   });
 
   it('can report if it matches', () => {
-    expect(ticket.matches(incorrectSeatGroup)).to.be.false;
-    expect(ticket.matches(null, incorrectConcessionTypeEdge)).to.be.false;
+    expect(ticket.matches(incorrectSeatGroup)).toBeFalsy();
+    expect(ticket.matches(null, incorrectConcessionTypeEdge)).toBeFalsy();
     expect(ticket.matches(incorrectSeatGroup, incorrectConcessionTypeEdge)).to
       .be.false;
 
-    expect(ticket.matches(correctSeatGroup)).to.be.true;
+    expect(ticket.matches(correctSeatGroup)).toBeTruthy();
     expect(ticket.matches(null, correctConcessionTypeEdge.concessionType)).to.be
       .true;
     expect(
       ticket.matches(correctSeatGroup, correctConcessionTypeEdge.concessionType)
-    ).to.be.true;
+    ).toBeTruthy();
   });
 
   it('can give the price in pennies', () => {

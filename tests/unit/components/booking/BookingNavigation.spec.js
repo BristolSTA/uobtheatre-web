@@ -100,7 +100,7 @@ describe('Booking Navigation', () => {
               .findAll('button')
               .at(index)
               .attributes('disabled')
-          ).to.be.undefined;
+          ).toBeUndefined();
           await navigationComponent
             .findAll('button')
             .at(index)

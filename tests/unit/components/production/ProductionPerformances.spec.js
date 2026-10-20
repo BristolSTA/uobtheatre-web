@@ -82,8 +82,8 @@ describe('Production Performances', function () {
       const performance = performancesContainer.findAll('.performance').at(1);
 
       expect(performance.text()).to.contain('Monday 30 Nov');
-      expect(performance.classes('bg-sta-green')).to.be.false;
-      expect(performance.classes('bg-sta-gray-dark')).to.be.true;
+      expect(performance.classes('bg-sta-green')).toBeFalsy();
+      expect(performance.classes('bg-sta-gray-dark')).toBeTruthy();
       expect(fixTextSpacing(performance.text())).to.contain('Online');
       expect(performance.text()).to.contain('Doors open at 17:00');
       expect(performance.text()).to.contain('No Tickets Available');

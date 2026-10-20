@@ -70,7 +70,7 @@ describe('All Societies', () => {
           .findComponent(InfiniteScroll)
           .find({ ref: 'bottom-loader' })
           .exists()
-      ).to.be.true;
+      ).toBeTruthy();
     });
   });
 
@@ -101,7 +101,7 @@ describe('All Societies', () => {
           .findComponent(InfiniteScroll)
           .find({ ref: 'bottom-loader' })
           .exists()
-      ).to.be.false;
+      ).toBeFalsy();
     });
   });
 });

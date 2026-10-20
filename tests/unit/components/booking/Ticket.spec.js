@@ -28,7 +28,7 @@ describe('Ticket component', function () {
   });
 
   it('has qrCode component', () => {
-    expect(ticketComponent.findComponent(QrcodeVue).exists()).to.be.true;
+    expect(ticketComponent.findComponent(QrcodeVue).exists()).toBeTruthy();
 
     expect(
       ticketComponent.vm.ticket.generateQRCodeString(

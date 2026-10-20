@@ -27,7 +27,7 @@ describe('Request Password Reset Page', function () {
     });
 
     it('shows email address input form', () => {
-      expect(forgotPasswordComponent.find('input#email').exists()).to.be.true;
+      expect(forgotPasswordComponent.find('input#email').exists()).toBeTruthy();
     });
 
     it('can request reset', async () => {

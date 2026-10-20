@@ -51,7 +51,7 @@ describe('Change Password', () => {
         ]
       }
     });
-    expect(component.findComponent(NonFieldError).exists()).to.be.true;
+    expect(component.findComponent(NonFieldError).exists()).toBeTruthy();
 
     const inputs = component.findAll('input');
     inputs.at(0).setValue('oldPassword');

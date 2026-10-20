@@ -11,8 +11,9 @@ describe('Production draft warning banner', () => {
     'does appear on draft prod',
     async (status) => {
       await createWithStatus(status);
-      expect(draftWarningBannerComponent.find({ ref: 'draft-banner' }).exists())
-        .to.be.false;
+      expect(
+        draftWarningBannerComponent.find({ ref: 'draft-banner' }).exists()
+      ).toBeFalsy();
     }
   );
 
@@ -23,8 +24,9 @@ describe('Production draft warning banner', () => {
   ])('does appear on draft prod', async (status, statusName) => {
     await createWithStatus(status);
 
-    expect(draftWarningBannerComponent.find({ ref: 'draft-banner' }).exists())
-      .to.be.true;
+    expect(
+      draftWarningBannerComponent.find({ ref: 'draft-banner' }).exists()
+    ).toBeTruthy();
     expect(draftWarningBannerComponent.text()).to.contain(
       `${statusName} Production Preview - This Page Is Not Public Yet`
     );

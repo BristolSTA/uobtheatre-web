@@ -68,7 +68,7 @@ describe('Society page', function () {
     await societyPageComponent.vm.$nextTick();
     // Banner is rendered by the shared LayoutInfoPage as a div with inline background-image
     const bannerEl = societyPageComponent.find('[style*="background-image"]');
-    expect(bannerEl.exists()).to.be.true;
+    expect(bannerEl.exists()).toBeTruthy();
     // Be robust to quoting differences in inline style (url("..."))
     expect(bannerEl.attributes('style')).to.contain(
       'http://pathto.example/society-banner.png'

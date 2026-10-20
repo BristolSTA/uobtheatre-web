@@ -1,19 +1,8 @@
-import {
-  describe,
-  expect,
-  it,
-  beforeEach,
-  describe,
-  expect,
-  it,
-  beforeEach,
-  beforeAll
-} from 'vitest';
+import { describe, expect, it, beforeEach } from 'vitest';
 import MatchMediaMock from 'vitest-matchmedia-mock';
 import UserAuthBox from '@/components/auth/AuthBox.vue';
-import { mount } from '#testSupport/helpers';
+import { mount, setCompositionData } from '#testSupport/helpers';
 import { NuxtLinkStub } from '#testSupport/stubs';
-import { setCompositionData } from '#testSupport/helpers';
 import useAuthStore from '@/store/auth';
 import ValidationError from '~~/errors/ValidationError';
 import { flushPromises } from '@vue/test-utils';
@@ -32,8 +21,8 @@ describe('AuthBox', async function () {
     });
 
     const buttons = authBoxComponent.findAll('div[role=navigation] button');
-    expect(authBoxComponent.emitted('go-login')).to.be.undefined;
-    expect(authBoxComponent.emitted('go-signup')).to.be.undefined;
+    expect(authBoxComponent.emitted('go-login')).toBeUndefined();
+    expect(authBoxComponent.emitted('go-signup')).toBeUndefined();
 
     await buttons[0].trigger('click');
     expect(authBoxComponent.emitted('go-login')).to.be.ok;
@@ -82,7 +71,7 @@ describe('AuthBox', async function () {
       // Email Input
       expect(emailInput.attributes('autocomplete')).toEqual('email username');
       expect(emailInput.attributes('type')).toEqual('email');
-      expect(emailInput.attributes.value).to.be.undefined;
+      expect(emailInput.attributes.value).toBeUndefined();
       emailInput.setValue('someone@example.org');
 
       expect(loginButton.attributes('disabled')).toBeDefined();
@@ -92,14 +81,14 @@ describe('AuthBox', async function () {
         'current-password'
       );
       expect(passwordInput.attributes('type')).toEqual('password');
-      expect(passwordInput.attributes.value).to.be.undefined;
+      expect(passwordInput.attributes.value).toBeUndefined();
       passwordInput.setValue('AS3cretPA$$W0rD');
       expect(authBoxComponent.vm.password).toEqual('AS3cretPA$$W0rD');
       // Remember Me Checkbox
       expect(rememberMeCheck.attributes('type')).toEqual('checkbox');
-      expect(rememberMeCheck.element.checked).to.be.false;
+      expect(rememberMeCheck.element.checked).toBeFalsy();
       rememberMeCheck.setChecked();
-      expect(rememberMeCheck.element.checked).to.be.true;
+      expect(rememberMeCheck.element.checked).toBeTruthy();
 
       await authBoxComponent.vm.$nextTick();
       expect(loginButton.attributes('disabled')).toBeUndefined();
@@ -140,7 +129,7 @@ describe('AuthBox', async function () {
         '[data-test="resend-email"'
       );
 
-      expect(resendVerificationButton.exists()).to.be.true;
+      expect(resendVerificationButton.exists()).toBeTruthy();
       await resendVerificationButton.trigger('click');
 
       expect(store.resendVerificationEmail).toHaveBeenCalledOnce();
@@ -197,9 +186,9 @@ describe('AuthBox', async function () {
     });
 
     it('shows full name input box initially', () => {
-      expect(authBoxComponent.find('input#fullName').exists()).to.be.true;
-      expect(authBoxComponent.find('input#firstName').exists()).to.be.false;
-      expect(authBoxComponent.find('input#lastName').exists()).to.be.false;
+      expect(authBoxComponent.find('input#fullName').exists()).toBeTruthy();
+      expect(authBoxComponent.find('input#firstName').exists()).toBeFalsy();
+      expect(authBoxComponent.find('input#lastName').exists()).toBeFalsy();
     });
 
     it('splits full name correctly', async () => {
@@ -207,8 +196,8 @@ describe('AuthBox', async function () {
 
       fullNameInputField.setValue('Joe');
       await fullNameInputField.trigger('blur');
-      expect(authBoxComponent.find('input#firstName').exists()).to.be.false;
-      expect(authBoxComponent.find('input#lastName').exists()).to.be.false;
+      expect(authBoxComponent.find('input#firstName').exists()).toBeFalsy();
+      expect(authBoxComponent.find('input#lastName').exists()).toBeFalsy();
 
       fullNameInputField.setValue('Joe Bloggs');
       await fullNameInputField.trigger('blur');

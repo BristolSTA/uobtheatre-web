@@ -28,8 +28,9 @@ describe('Upcoming Productions', () => {
   });
 
   it('contains an infinite scroll instance', () => {
-    expect(upcomingProductionsComponent.findComponent(InfiniteScroll).exists())
-      .to.be.true;
+    expect(
+      upcomingProductionsComponent.findComponent(InfiniteScroll).exists()
+    ).toBeTruthy();
   });
 
   describe('with no productions', () => {
@@ -79,7 +80,7 @@ describe('Upcoming Productions', () => {
           .findComponent(InfiniteScroll)
           .find({ ref: 'bottom-loader' })
           .exists()
-      ).to.be.true;
+      ).toBeTruthy();
     });
   });
 
@@ -118,7 +119,7 @@ describe('Upcoming Productions', () => {
           .findComponent(InfiniteScroll)
           .find({ ref: 'bottom-loader' })
           .exists()
-      ).to.be.false;
+      ).toBeFalsy();
     });
   });
 });

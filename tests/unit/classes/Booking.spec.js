@@ -81,7 +81,7 @@ describe('Booking Class', () => {
     expect(booking.priceBreakdown).to.eq(bookingAPIData.priceBreakdown);
     expect(booking.tickets.length).to.eq(1);
     expect(booking.performance).to.eq(bookingAPIData.performance);
-    expect(booking.dirty).to.be.false;
+    expect(booking.dirty).toBeFalsy();
   });
   it('can get tickets', () => {
     expect(booking.tickets).to.be.instanceOf(Array);
@@ -96,7 +96,7 @@ describe('Booking Class', () => {
     booking.addTicket(ticket, ticketsMatrix);
 
     expect(booking.tickets).to.include(ticket);
-    expect(booking.dirty).to.be.true;
+    expect(booking.dirty).toBeTruthy();
   });
 
   it('cant add a ticket if matrix doesnt allow', () => {
@@ -105,7 +105,7 @@ describe('Booking Class', () => {
     booking.addTicket(ticket, ticketsMatrix);
 
     expect(booking.tickets).not.to.include(ticket);
-    expect(booking.dirty).to.be.false;
+    expect(booking.dirty).toBeFalsy();
   });
 
   it('can set number of tickets', () => {
@@ -121,7 +121,7 @@ describe('Booking Class', () => {
     booking.setTicketCount(null, null, 0, ticketsMatrix);
     expect(booking.tickets.length).to.eq(0);
 
-    expect(booking.dirty).to.be.true;
+    expect(booking.dirty).toBeTruthy();
   });
 
   describe('Matching Tickets', () => {
@@ -177,7 +177,7 @@ describe('Booking Class', () => {
 
     expect(booking.tickets.length).to.eq(2);
     expect(booking.tickets).to.include(t1, t3);
-    expect(booking.dirty).to.be.true;
+    expect(booking.dirty).toBeTruthy();
   });
 
   it('can clear tickets', () => {
@@ -186,7 +186,7 @@ describe('Booking Class', () => {
     booking.clearTickets();
 
     expect(booking.tickets.length).to.eq(0);
-    expect(booking.dirty).to.be.true;
+    expect(booking.dirty).toBeTruthy();
   });
   it('can get tickets total price estimate in pennies', () => {
     expect(booking.ticketsTotalPriceEstimate(ticketsMatrix)).to.eq(0);
@@ -249,11 +249,11 @@ describe('Booking Class', () => {
     expect(booking.ticketsDiscountedPricePounds).to.eq('4.90');
   });
   it('can tell if booking has discounts applied', () => {
-    expect(booking.hasDiscounts).to.be.false;
+    expect(booking.hasDiscounts).toBeFalsy();
 
     booking.priceBreakdown = bookingAPIData.priceBreakdown;
 
-    expect(booking.hasDiscounts).to.be.true;
+    expect(booking.hasDiscounts).toBeTruthy();
   });
   it('can get discounts value in pounds', () => {
     expect(booking.discountsValuePounds).to.eq('0.00');

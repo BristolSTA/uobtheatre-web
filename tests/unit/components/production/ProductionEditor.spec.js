@@ -93,7 +93,7 @@ describe('ProductionEditor', function () {
     it('renders the editor component', async () => {
       await createWithProduction();
 
-      expect(editorComponent.exists()).to.be.true;
+      expect(editorComponent.exists()).toBeTruthy();
     });
 
     it('populates production name field', async () => {
@@ -168,7 +168,7 @@ describe('ProductionEditor', function () {
       await createWithProduction({ name: 'Legally Ginger', slug: '' });
 
       expect(editorComponent.vm.computedSlug).to.equal('legally-ginger');
-      expect(editorComponent.vm.changingSlug).to.be.false;
+      expect(editorComponent.vm.changingSlug).toBeFalsy();
     });
 
     it('allows changing slug manually', async () => {
@@ -181,7 +181,7 @@ describe('ProductionEditor', function () {
       await changeButton.trigger('click');
       await flushPromises();
 
-      expect(editorComponent.vm.changingSlug).to.be.true;
+      expect(editorComponent.vm.changingSlug).toBeTruthy();
       expect(editorComponent.vm.manualSlug).to.equal('test-show');
     });
 
@@ -226,7 +226,7 @@ describe('ProductionEditor', function () {
       await flushPromises();
 
       expect(editorComponent.vm.localProduction.slug).to.equal('new-slug');
-      expect(editorComponent.vm.changingSlug).to.be.false;
+      expect(editorComponent.vm.changingSlug).toBeFalsy();
     });
   });
 
@@ -442,7 +442,7 @@ describe('ProductionEditor', function () {
 
       const inputData = await editorComponent.vm.getInputData();
 
-      expect(inputData.id).to.be.undefined;
+      expect(inputData.id).toBeUndefined();
     });
 
     it('converts age rating string to integer', async () => {

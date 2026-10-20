@@ -29,8 +29,10 @@ describe('Overview Stage', () => {
   it('contains correct overview components', () => {
     expect(overviewComponent.findComponent(PerformanceOverview).exists()).to.be
       .true;
-    expect(overviewComponent.findComponent(VenueOverview).exists()).to.be.true;
-    expect(overviewComponent.findComponent(UserOverview).exists()).to.be.true;
+    expect(
+      overviewComponent.findComponent(VenueOverview).exists()
+    ).toBeTruthy();
+    expect(overviewComponent.findComponent(UserOverview).exists()).toBeTruthy();
     expect(overviewComponent.findComponent(TicketsOverview).exists()).to.be
       .true;
     expect(overviewComponent.findComponent(BookingPriceOverview).exists()).to.be

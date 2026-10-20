@@ -68,7 +68,7 @@ describe('Infinite Scroll', () => {
   it('runs first page query on mount and emits events (no next page)', async () => {
     // Should be loading
     expect(infiniteScrollComponent.emitted('loadingChange').length).to.eq(1);
-    expect(infiniteScrollComponent.emitted('loadingChange')[0][0]).to.be.true;
+    expect(infiniteScrollComponent.emitted('loadingChange')[0][0]).toBeTruthy();
 
     expect(apolloQueryMock.mock.calls).length(1);
     expect(apolloQueryMock.mock.calls[0][0].query).toEqual(fakeQuery);
@@ -92,7 +92,7 @@ describe('Infinite Scroll', () => {
 
     // Shouldnt be loading anymore
     expect(infiniteScrollComponent.emitted('loadingChange').length).to.eq(2);
-    expect(infiniteScrollComponent.emitted('loadingChange')[1][0]).to.be.false;
+    expect(infiniteScrollComponent.emitted('loadingChange')[1][0]).toBeFalsy();
 
     // The inner query data should be returned
     expect(infiniteScrollComponent.emitted('newData').length).to.eq(1);
@@ -100,8 +100,9 @@ describe('Infinite Scroll', () => {
       result.data.queryName
     );
 
-    expect(infiniteScrollComponent.find('[data-test="bottom-loader"]').exists())
-      .to.be.false;
+    expect(
+      infiniteScrollComponent.find('[data-test="bottom-loader"]').exists()
+    ).toBeFalsy();
   });
 
   it('runs first page query on mount and emits events (next page)', async () => {
@@ -121,7 +122,7 @@ describe('Infinite Scroll', () => {
 
     // Shouldnt be loading anymore
     expect(infiniteScrollComponent.emitted('loadingChange').length).to.eq(2);
-    expect(infiniteScrollComponent.emitted('loadingChange')[1][0]).to.be.false;
+    expect(infiniteScrollComponent.emitted('loadingChange')[1][0]).toBeFalsy();
 
     // The inner query data should be returned
     expect(infiniteScrollComponent.emitted('newData').length).to.eq(1);
@@ -129,8 +130,9 @@ describe('Infinite Scroll', () => {
       result.data.queryName
     );
 
-    expect(infiniteScrollComponent.find('[data-test="bottom-loader"]').exists())
-      .to.be.true;
+    expect(
+      infiniteScrollComponent.find('[data-test="bottom-loader"]').exists()
+    ).toBeTruthy();
   });
 
   it('runs query with next cursor when loader scrolled into view', async () => {
@@ -149,8 +151,9 @@ describe('Infinite Scroll', () => {
     await flushPromises();
 
     apolloQueryMock.mockClear();
-    expect(infiniteScrollComponent.find('[data-test="bottom-loader"]').exists())
-      .to.be.true;
+    expect(
+      infiniteScrollComponent.find('[data-test="bottom-loader"]').exists()
+    ).toBeTruthy();
 
     // Set the bottom loader to have a mock pixel height of 800
     Object.defineProperty(
@@ -183,8 +186,9 @@ describe('Infinite Scroll', () => {
 
     expect(infiniteScrollComponent.emitted('loadingChange').length).to.eq(4);
     expect(infiniteScrollComponent.emitted('newData').length).to.eq(2);
-    expect(infiniteScrollComponent.find('[data-test="bottom-loader"]').exists())
-      .to.be.false;
+    expect(
+      infiniteScrollComponent.find('[data-test="bottom-loader"]').exists()
+    ).toBeFalsy();
   });
 
   it('does nothing when scrolls with no bottom loader', async () => {
@@ -201,8 +205,9 @@ describe('Infinite Scroll', () => {
     apolloQueryMock.mockClear();
     await flushPromises();
 
-    expect(infiniteScrollComponent.find('[data-test="bottom-loader"]').exists())
-      .to.be.false;
+    expect(
+      infiniteScrollComponent.find('[data-test="bottom-loader"]').exists()
+    ).toBeFalsy();
 
     infiniteScrollComponent.vm.handleScroll();
 

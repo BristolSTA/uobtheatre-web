@@ -89,7 +89,7 @@ describe('ProductionBanner', function () {
           ref: 'society-image'
         })
         .exists()
-    ).to.be.false;
+    ).toBeFalsy();
   });
 
   it('shows online only performances', async () => {
@@ -224,7 +224,7 @@ describe('ProductionBanner', function () {
     expect(fixTextSpacing(headerContainer.text())).not.to.contain(
       'Tickets from £1.20'
     );
-    expect(headerContainer.find('button').exists()).to.be.false;
+    expect(headerContainer.find('button').exists()).toBeFalsy();
   });
 
   it.each([
@@ -242,7 +242,7 @@ describe('ProductionBanner', function () {
 
   it('doesnt show buy tickets button when told to not be present', async () => {
     await createWithPerformances([{}], [], {}, false);
-    expect(headerContainer.find('button').exists()).to.be.false;
+    expect(headerContainer.find('button').exists()).toBeFalsy();
   });
 
   it('doesnt show detailed data when told to not show', async () => {

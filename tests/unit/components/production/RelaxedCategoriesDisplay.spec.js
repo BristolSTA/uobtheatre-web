@@ -73,7 +73,7 @@ describe('Relaxed Categories Display', () => {
     let content = relaxedCategoriesDisplayComponent.find({
       ref: 'no-categories'
     });
-    expect(content.exists()).to.be.false;
+    expect(content.exists()).toBeFalsy();
   });
 
   it('shows a message when there are no categories', async () => {
@@ -83,6 +83,6 @@ describe('Relaxed Categories Display', () => {
     let content = relaxedCategoriesDisplayComponent.find({
       ref: 'no-categories'
     });
-    expect(content.exists()).to.be.true;
+    expect(content.exists()).toBeTruthy();
   });
 });

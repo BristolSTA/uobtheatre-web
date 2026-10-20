@@ -64,13 +64,13 @@ describe('Home', function () {
       expect(fixTextSpacing(homepageComponent.text())).to.contain(
         'Welcome to UOB Theatre The Home of Bristol Student Performing Arts'
       );
-      expect(homepageComponent.findComponent(Carousel).exists()).to.be.false;
+      expect(homepageComponent.findComponent(Carousel).exists()).toBeFalsy();
     });
 
     it('shows carousel component with correct data', async () => {
       await seedProductions();
 
-      expect(homepageComponent.findComponent(Carousel).exists()).to.be.true;
+      expect(homepageComponent.findComponent(Carousel).exists()).toBeTruthy();
       expect(homepageComponent.vm.bannerProductions.length).equals(3);
     });
 
@@ -107,8 +107,9 @@ describe('Home', function () {
       vi.setSystemTime(date);
       homepageComponent = await mountComponent();
 
-      expect(homepageComponent.findComponent(BookingHomepageOverview).exists())
-        .to.be.false;
+      expect(
+        homepageComponent.findComponent(BookingHomepageOverview).exists()
+      ).toBeFalsy();
     });
 
     it('Has upcoming bookings', async () => {
@@ -117,8 +118,9 @@ describe('Home', function () {
       homepageComponent = await mountComponent();
       await homepageComponent.vm.$nextTick();
 
-      expect(homepageComponent.findComponent(BookingHomepageOverview).exists())
-        .to.be.true;
+      expect(
+        homepageComponent.findComponent(BookingHomepageOverview).exists()
+      ).toBeTruthy();
     });
   });
 
@@ -157,7 +159,7 @@ describe('Home', function () {
         fixTextSpacing(whatsOnProductions.at(0).find('div:last-of-type').text())
       ).to.contain('13 November 2020');
       // Link to production
-      expect(whatsOnProductions.at(0).find('a').exists()).to.be.true;
+      expect(whatsOnProductions.at(0).find('a').exists()).toBeTruthy();
       expect(
         homepageComponent.findAllComponents(NuxtLinkStub).at(2).attributes('to')
       ).to.equal('/production/legally-ginger');

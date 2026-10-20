@@ -63,8 +63,9 @@ describe('Performance Overview', () => {
     });
     expect(performanceOverviewComponent.find('div.bg-sta-green').exists()).to.be
       .false;
-    expect(performanceOverviewComponent.find('div.bg-sta-gray-dark').exists())
-      .to.be.true;
+    expect(
+      performanceOverviewComponent.find('div.bg-sta-gray-dark').exists()
+    ).toBeTruthy();
     expect(performanceOverviewComponent.find('a').text()).to.eq(
       'Anson Theatre'
     );
@@ -92,8 +93,9 @@ describe('Performance Overview', () => {
 
     expect(performanceOverviewComponent.find('div.bg-sta-green').exists()).to.be
       .false;
-    expect(performanceOverviewComponent.find('div.bg-sta-gray-dark').exists())
-      .to.be.true;
+    expect(
+      performanceOverviewComponent.find('div.bg-sta-gray-dark').exists()
+    ).toBeTruthy();
     expect(fixTextSpacing(performanceOverviewComponent.text())).to.contain(
       'Online'
     );

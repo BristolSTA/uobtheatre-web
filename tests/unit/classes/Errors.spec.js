@@ -40,7 +40,7 @@ describe('Errors', () => {
 
   it('can be constructed empty', () => {
     const errors = new Errors();
-    expect(errors.hasNonFieldErrors()).to.be.false;
+    expect(errors.hasNonFieldErrors()).toBeFalsy();
     expect(errors.nonFieldErrors).to.be.empty;
   });
 
@@ -52,33 +52,33 @@ describe('Errors', () => {
       }
     ]);
 
-    expect(errors.hasNonFieldErrors()).to.be.true;
+    expect(errors.hasNonFieldErrors()).toBeTruthy();
     expect(errors.nonFieldErrors).length(1);
   });
 
   it('can be reset', () => {
     errors.reset();
 
-    expect(errors.any()).to.be.false;
+    expect(errors.any()).toBeFalsy();
     expect(errors.nonFieldErrors).to.be.empty;
   });
 
   it('can report if it has at least one error for a given field', () => {
-    expect(errors.has('myfield')).to.be.true;
-    expect(errors.has('anotherfield')).to.be.false;
+    expect(errors.has('myfield')).toBeTruthy();
+    expect(errors.has('anotherfield')).toBeFalsy();
   });
 
   it('can report if it has any errors', () => {
-    expect(errors.any()).to.be.true;
+    expect(errors.any()).toBeTruthy();
 
     errors.clear();
 
-    expect(errors.any()).to.be.false;
+    expect(errors.any()).toBeFalsy();
   });
 
   it('can report if it has a error by code', () => {
-    expect(errors.hasCode('something_wrong')).to.be.true;
-    expect(errors.hasCode('something_wrong_again')).to.be.false;
+    expect(errors.hasCode('something_wrong')).toBeTruthy();
+    expect(errors.hasCode('something_wrong_again')).toBeFalsy();
   });
 
   it('can get a fields first error', () => {
@@ -95,9 +95,9 @@ describe('Errors', () => {
   });
 
   it('can report if it has non-field errors', () => {
-    expect(errors.hasNonFieldErrors()).to.be.true;
+    expect(errors.hasNonFieldErrors()).toBeTruthy();
     errors.errors.non_field_errors = [];
-    expect(errors.hasNonFieldErrors()).to.be.false;
+    expect(errors.hasNonFieldErrors()).toBeFalsy();
   });
 
   it('can get non-field errors', () => {
@@ -134,9 +134,9 @@ describe('Errors', () => {
     expect(errors.nonFieldErrors).length(1);
     expect(errors.nonFieldErrors[0].message).to.eq('A new general error');
 
-    expect(errors.has('myfield')).to.be.false;
+    expect(errors.has('myfield')).toBeFalsy();
 
-    expect(errors.has('amazingfield')).to.be.true;
+    expect(errors.has('amazingfield')).toBeTruthy();
     expect(errors.first('amazingfield').message).to.eq(
       'A new error for an amazingfield'
     );
@@ -165,13 +165,13 @@ describe('Errors', () => {
   it('can clear all current errors', () => {
     errors.clear();
 
-    expect(errors.any()).to.be.false;
+    expect(errors.any()).toBeFalsy();
   });
 
   it('can clear errors for a given field', () => {
     errors.clear('myfield');
 
-    expect(errors.has('myfield')).to.be.false;
+    expect(errors.has('myfield')).toBeFalsy();
     expect(errors.nonFieldErrors).length(1);
   });
 });

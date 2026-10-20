@@ -49,10 +49,10 @@ describe('Production', function () {
   it('contains the correct components', () => {
     findComponents();
 
-    expect(headerComponent.exists()).to.be.true;
-    expect(overviewComponent.exists()).to.be.true;
-    expect(draftWarningBannerComponent.exists()).to.be.true;
-    expect(performancesComponent.exists()).to.be.true;
+    expect(headerComponent.exists()).toBeTruthy();
+    expect(overviewComponent.exists()).toBeTruthy();
+    expect(draftWarningBannerComponent.exists()).toBeTruthy();
+    expect(performancesComponent.exists()).toBeTruthy();
 
     expect(headerComponent.props('production').name).to.eq('Legally Ginger');
     expect(overviewComponent.props('production').name).to.eq('Legally Ginger');
@@ -67,7 +67,7 @@ describe('Production', function () {
 
     findComponents();
 
-    expect(castCreditsComponent.exists()).to.be.true;
+    expect(castCreditsComponent.exists()).toBeTruthy();
 
     expect(castCreditsComponent.props('production').name).to.eq(
       'Legally Ginger'

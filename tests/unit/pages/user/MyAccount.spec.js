@@ -22,16 +22,19 @@ describe('My Account', () => {
   });
 
   it('contains user details', () => {
-    expect(myAccountComponent.findComponent(UserDetails).exists()).to.be.true;
+    expect(myAccountComponent.findComponent(UserDetails).exists()).toBeTruthy();
     expect(
       myAccountComponent.findComponent(UserDetails).props('user').firstName
     ).to.eq('Michael');
   });
 
   it('contains bookings table', () => {
-    expect(myAccountComponent.findComponent(BookingsTable).exists()).to.be.true;
-    expect(myAccountComponent.findComponent(BookingsTable).props('canLoadMore'))
-      .to.be.false;
+    expect(
+      myAccountComponent.findComponent(BookingsTable).exists()
+    ).toBeTruthy();
+    expect(
+      myAccountComponent.findComponent(BookingsTable).props('canLoadMore')
+    ).toBeFalsy();
     expect(myAccountComponent.findComponent(BookingsTable).props('bookings')).to
       .be.empty;
   });

@@ -87,7 +87,7 @@ describe('Production Edit Page', () => {
   it('renders the page', async () => {
     await createEditPage();
 
-    expect(editPageComponent.exists()).to.be.true;
+    expect(editPageComponent.exists()).toBeTruthy();
   });
 
   it('displays the production name in the title', async () => {
@@ -101,7 +101,7 @@ describe('Production Edit Page', () => {
     await createEditPage();
 
     const editor = editPageComponent.findComponent(ProductionEditor);
-    expect(editor.exists()).to.be.true;
+    expect(editor.exists()).toBeTruthy();
   });
 
   it('passes production to the editor', async () => {

@@ -48,7 +48,7 @@ describe('Accessibility Stage', () => {
   });
 
   it('displays the available seat locations', () => {
-    expect(stageComponent.findComponent(TicketOptions).exists()).to.be.true;
+    expect(stageComponent.findComponent(TicketOptions).exists()).toBeTruthy();
     expect(
       stageComponent.findComponent(TicketOptions).props('ticketMatrix')
     ).to.eq(stageComponent.vm.ticketMatrix);
@@ -71,7 +71,7 @@ describe('Accessibility Stage', () => {
 
     await flushPromises();
 
-    expect(stageComponent.vm.booking.dirty).to.be.false;
+    expect(stageComponent.vm.booking.dirty).toBeFalsy();
   });
 
   describe('with selected tickets', () => {

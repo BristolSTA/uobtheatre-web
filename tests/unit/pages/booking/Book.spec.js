@@ -47,7 +47,7 @@ describe('Create Booking Page', () => {
 
   it('has a production banner', () => {
     const banner = bookingComponent.findComponent(ProductionBanner);
-    expect(banner.exists()).to.be.true;
+    expect(banner.exists()).toBeTruthy();
     expect(banner.props('production').name).to.eq('Legally Ginger');
     expect(banner.props('showBuyTicketsButton')).to.eq(false);
     expect(banner.props('showDetailedInfo')).to.eq(false);
@@ -55,7 +55,7 @@ describe('Create Booking Page', () => {
 
   it('has booking navigation', () => {
     const bookingNavigation = bookingComponent.findComponent(BookingNavigation);
-    expect(bookingNavigation.exists()).to.be.true;
+    expect(bookingNavigation.exists()).toBeTruthy();
     expect(bookingNavigation.props('currentStageIndex')).to.eq(0);
     expect(bookingNavigation.props('production').name).to.eq('Legally Ginger');
     expect(bookingNavigation.props('booking')).toEqual(
@@ -68,7 +68,7 @@ describe('Create Booking Page', () => {
     await bookingComponent.vm.$nextTick();
 
     const nuxtChild = bookingComponent.findComponent({ name: 'NuxtPage' });
-    expect(nuxtChild.exists()).to.be.true;
+    expect(nuxtChild.exists()).toBeTruthy();
     expect(nuxtChild.props('production').name).to.eq('Legally Ginger');
     expect(nuxtChild.props('booking')).toEqual(bookingComponent.vm.booking);
     expect(nuxtChild.props('ticketMatrix')).to.eq('fakeMatrix');

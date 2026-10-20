@@ -81,7 +81,7 @@ describe('Venue Accessibility page', function () {
       'Capacity:Max 420'
     );
 
-    expect(venuePageComponent.find('[data-test="map"]').exists()).to.be.true;
+    expect(venuePageComponent.find('[data-test="map"]').exists()).toBeTruthy();
   });
 
   describe('venue address', () => {
@@ -184,7 +184,7 @@ describe('Venue Accessibility page', function () {
       latitude: null
     });
 
-    expect(venuePageComponent.find('[data-test="map"]').exists()).to.be.false;
+    expect(venuePageComponent.find('[data-test="map"]').exists()).toBeFalsy();
   });
 
   it('handles invalid venue', async () => {

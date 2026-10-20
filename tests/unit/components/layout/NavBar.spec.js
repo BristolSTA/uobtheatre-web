@@ -63,19 +63,19 @@ describe('NavBar', function () {
     const navbarToggle = navbarComponent.find('button[role="toggle"]');
 
     // Test that it is collapsed by default
-    expect(navbarComponent.vm.open).to.be.false;
+    expect(navbarComponent.vm.open).toBeFalsy();
     expect(navbar.classes()).to.contain('hidden');
 
     // Test that it can be toggled open
     await navbarToggle.trigger('click');
 
-    expect(navbarComponent.vm.open).to.be.true;
+    expect(navbarComponent.vm.open).toBeTruthy();
     expect(navbar.classes()).not.to.contain('hidden');
 
     // Test that it can be toggled closed
     await navbarToggle.trigger('click');
 
-    expect(navbarComponent.vm.open).to.be.false;
+    expect(navbarComponent.vm.open).toBeFalsy();
     expect(navbar.classes()).to.contain('hidden');
   });
 

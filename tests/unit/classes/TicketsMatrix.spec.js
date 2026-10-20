@@ -55,14 +55,14 @@ describe('TicketsMatrix', () => {
     expect(matrix.capacityRemainingForSeatGroup(1)).to.eq(31);
   });
   it('can check if it can add tickets', () => {
-    expect(matrix.canAddTickets(1)).to.be.true;
-    expect(matrix.canAddTickets(69)).to.be.true;
-    expect(matrix.canAddTickets(70)).to.be.false;
+    expect(matrix.canAddTickets(1)).toBeTruthy();
+    expect(matrix.canAddTickets(69)).toBeTruthy();
+    expect(matrix.canAddTickets(70)).toBeFalsy();
 
-    expect(matrix.canAddTickets(30, 1)).to.be.true;
-    expect(matrix.canAddTickets(31, 1)).to.be.false;
+    expect(matrix.canAddTickets(30, 1)).toBeTruthy();
+    expect(matrix.canAddTickets(31, 1)).toBeFalsy();
 
     matrix.performanceCapacityRemaining = 0;
-    expect(matrix.canAddTickets(1, 1)).to.be.false;
+    expect(matrix.canAddTickets(1, 1)).toBeFalsy();
   });
 });

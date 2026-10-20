@@ -3,7 +3,6 @@ import * as Sentry from '@sentry/nuxt';
 Sentry.init({
   dsn: process.env.SENTRY_DSN,
   sampleRate: 1,
-  enableLogs: true,
   integrations: [
     Sentry.replayIntegration({
       maskAllText: false,

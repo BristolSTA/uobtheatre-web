@@ -14,8 +14,9 @@ const emit = defineEmits<{
 onMounted(() => {
   nextTick(() => {
     if (!map.value) return;
-    // @ts-ignore
+    // @ts-expect-error typing mismatches
     leafletMapInstance.value = L.map(map.value);
+    // @ts-expect-error typing mismatches
     emit('initalised', leafletMapInstance.value);
   });
 });

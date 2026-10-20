@@ -69,7 +69,7 @@ describe('View Booking', () => {
   it('has working ticket dropdown', async () => {
     const ticketbanner = viewBookingComponent.find({ ref: 'tickets' });
 
-    expect(viewBookingComponent.vm.expanded).to.be.false;
+    expect(viewBookingComponent.vm.expanded).toBeFalsy();
     expect(viewBookingComponent.findAllComponents(Ticket).length).to.eq(0);
 
     await ticketbanner.trigger('click');
@@ -77,16 +77,16 @@ describe('View Booking', () => {
     expect(viewBookingComponent.findAllComponents(Ticket).length).to.eq(1);
 
     await ticketbanner.trigger('click');
-    expect(viewBookingComponent.vm.expanded).to.be.false;
+    expect(viewBookingComponent.vm.expanded).toBeFalsy();
     expect(viewBookingComponent.findAllComponents(Ticket).length).to.eq(0);
   });
 
   it('scrolls to tickets on btn', () => {
     viewBookingComponent.vm.$refs.tickets.scrollIntoView = vi.fn();
-    expect(viewBookingComponent.vm.expanded).to.be.false;
+    expect(viewBookingComponent.vm.expanded).toBeFalsy();
 
     viewBookingComponent.find('#ticket-jump').trigger('click');
-    expect(viewBookingComponent.vm.expanded).to.be.true;
+    expect(viewBookingComponent.vm.expanded).toBeTruthy();
     expect(
       viewBookingComponent.vm.$refs.tickets.scrollIntoView.mock.calls
     ).length(1);
