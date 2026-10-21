@@ -1,8 +1,5 @@
 import { defineConfig } from 'vitest/config';
-import Vue from '@vitejs/plugin-vue';
-import graphql from '@rollup/plugin-graphql';
-import AutoImport from 'unplugin-auto-import/vite';
-import Components from 'unplugin-vue-components/vite';
+import { defineVitestProject } from '@nuxt/test-utils/config';
 
 import { resolve } from 'path';
 const r = (p: string) => resolve(__dirname, p);
@@ -27,27 +24,17 @@ export default defineConfig({
   resolve: {
     alias
   },
-  plugins: [
-    graphql(), // GraphQL File Loading
-    Vue({
-      template: {
-        compilerOptions: {
-          isCustomElement: (tag) => tag.includes('NuxtTurnstile')
-        }
-      }
-    }), // Vue SFC File support
-    AutoImport({
-      imports: ['vue'],
-      dirs: ['composables', 'utils'],
-      dts: false,
-      vueTemplate: true
-    }), // Auto imports vue composable functions (ref, reactive, etc)
-    Components({ dirs: 'components', dts: false }) // Replicates Nuxt's auto component importing,
-  ],
   test: {
-    globals: true,
-    environment: 'jsdom', // Register JSDOM to replicate browser APIs
-    setupFiles: ['tests/unit/support/setup.ts'], // Register files to be run at the start of each test file
+    projects: [
+      await defineVitestProject({
+        extends: true,
+        test: {
+          name: 'nuxt',
+          include: ['tests/unit/**/*.{test,spec}.{ts,js}'],
+          environment: 'nuxt'
+        }
+      })
+    ],
     restoreMocks: true,
     coverage: {
       include: [

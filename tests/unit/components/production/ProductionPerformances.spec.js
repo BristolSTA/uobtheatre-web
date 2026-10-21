@@ -1,5 +1,5 @@
 import { mount, fixTextSpacing } from '#testSupport/helpers';
-import { expect, vi, describe, it, beforeEach } from 'vitest';
+import { expect, vi, describe, it, beforeEach, afterEach } from 'vitest';
 import { DateTime } from 'luxon';
 
 import GenericNodeConnection from '#testSupport/fixtures/support/GenericNodeConnection.js';

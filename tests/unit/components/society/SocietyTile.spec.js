@@ -1,5 +1,4 @@
-import { mount } from '#testSupport/helpers';
-import { NuxtLinkStub } from '#testSupport/stubs';
+import { mountSuspended as nuxtMount } from '@nuxt/test-utils/runtime';
 import { expect, describe, it, beforeAll } from 'vitest';
 
 import SocietyTile from '@/components/society/SocietyTile.vue';
@@ -7,7 +6,7 @@ import SocietyTile from '@/components/society/SocietyTile.vue';
 describe('Society Tile', () => {
   let societyTileComponent;
   beforeAll(async () => {
-    societyTileComponent = await mount(SocietyTile, {
+    societyTileComponent = await nuxtMount(SocietyTile, {
       shallow: false,
       props: {
         society: {
@@ -22,8 +21,8 @@ describe('Society Tile', () => {
   });
 
   it('links to society page', () => {
-    const link = societyTileComponent.findComponent(NuxtLinkStub);
-    expect(link.attributes('to')).to.eq('/society/dramsoc');
+    const link = societyTileComponent.findComponent({ name: 'NuxtLink' });
+    expect(link.props('to')).toBe('/society/dramsoc');
   });
   it('has logo', () => {
     expect(societyTileComponent.find('img').attributes('src')).to.eq(

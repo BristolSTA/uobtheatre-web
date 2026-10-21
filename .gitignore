@@ -8,6 +8,7 @@ node_modules
 
 # Nuxt Stuff
 .nuxt
+.nuxtrc
 .nitro
 .output
 .env

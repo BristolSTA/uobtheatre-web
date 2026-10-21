@@ -209,7 +209,7 @@ export default async function (
 
   const stubMountOptions = {
     global: {
-      plugins: [createTestingPinia(pinia)] // Install Pinia mock
+      plugins: [createTestingPinia({ ...pinia, createSpy: vi.fn })] // Install Pinia mock
     }
   };
 
