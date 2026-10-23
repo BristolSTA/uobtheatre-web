@@ -9,7 +9,7 @@ import {
   beforeEach,
   beforeAll
 } from 'vitest';
-import Errors from '~~/classes/Errors';
+import Errors from '~/app/classes/Errors';
 
 describe('Errors', () => {
   let errors;

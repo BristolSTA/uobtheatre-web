@@ -9,7 +9,7 @@ import {
   beforeEach,
   beforeAll
 } from 'vitest';
-import Ticket from '~~/classes/Ticket';
+import Ticket from '~/app/classes/Ticket';
 describe('Ticket Class', () => {
   /** @member {Ticket} */
   let ticket;

@@ -1,5 +1,5 @@
 import GenericError from '../support/GenericError';
-import Errors from '~~/classes/Errors';
+import Errors from '~/app/classes/Errors';
 
 /**
  * @param {Array} fields A list of fields to provide field_specific errors for

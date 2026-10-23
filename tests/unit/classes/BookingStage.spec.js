@@ -10,7 +10,7 @@ import {
   beforeEach,
   beforeAll
 } from 'vitest';
-import BookingStage from '@/classes/BookingStage';
+import BookingStage from '~/app/classes/BookingStage';
 
 describe('BookingStage Class', () => {
   let stage;

@@ -14,7 +14,7 @@ import {
   GenericNodeConnection
 } from '~/tests/unit/support/helpers/api';
 
-import { successToast, loadingSwal } from '@/utils/alerts';
+import { successToast, loadingSwal } from '~/app/utils/alerts';
 import Swal from 'sweetalert2';
 
 vi.mock('@/services/imageUploadService', () => ({

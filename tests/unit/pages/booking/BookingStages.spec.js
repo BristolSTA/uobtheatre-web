@@ -1,11 +1,11 @@
 import { expect, describe, it } from 'vitest';
 
-import BookingStage from '@/classes/BookingStage';
+import BookingStage from '~/app/classes/BookingStage';
 import stages, {
   getNextStage,
   getPreviousStage,
   getStageIndex
-} from '@/pages/production/[slug]/book/-bookingStages';
+} from '~/app/pages/production/[slug]/book/-bookingStages';
 
 describe('Booking Stages', () => {
   const fakeComponent = new (class {})();

@@ -9,10 +9,10 @@ import Production from '#testSupport/fixtures/Production';
 import Performance from '#testSupport/fixtures/Performance';
 import Booking from '#testSupport/fixtures/Booking';
 import Book from '@/pages/production/[slug]/book.vue';
-import { swal } from '@/utils/alerts';
+import { swal } from '~/app/utils/alerts';
 import ProductionBanner from '@/components/production/ProductionBanner.vue';
 import BookingNavigation from '@/components/booking/BookingNavigation.vue';
-import stages from '@/pages/production/[slug]/book/-bookingStages';
+import stages from '~/app/pages/production/[slug]/book/-bookingStages';
 import { flushPromises } from '@vue/test-utils';
 
 describe('Create Booking Page', () => {

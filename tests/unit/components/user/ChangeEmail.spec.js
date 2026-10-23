@@ -4,7 +4,7 @@ import MatchMediaMock from 'vitest-matchmedia-mock';
 import { mount } from '#testSupport/helpers';
 import GenericMutationResponse from '#testSupport/fixtures/support/GenericMutationResponse';
 import GenericApolloResponse from '#testSupport/fixtures/support/GenericApolloResponse';
-import { swal } from '~/utils/alerts';
+import { swal } from '~/app/utils/alerts';
 import ChangeEmail from '@/components/user/ChangeEmail.vue';
 
 describe('Change Email', () => {

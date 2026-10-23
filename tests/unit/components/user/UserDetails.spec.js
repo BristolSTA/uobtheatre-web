@@ -9,7 +9,7 @@ import ChangePassword from '@/components/user/ChangePassword.vue';
 import UserDetails from '@/components/user/UserDetails.vue';
 import GenericApolloResponse from '#testSupport/fixtures/support/GenericApolloResponse';
 import GenericMutationResponse from '#testSupport/fixtures/support/GenericMutationResponse';
-import { swalToast } from '~/utils/alerts';
+import { swalToast } from '~/app/utils/alerts';
 
 describe('User Details', () => {
   let userDetailsComponent;

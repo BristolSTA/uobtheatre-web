@@ -1,26 +1,14 @@
 import { DateTime } from 'luxon';
-import {
-  describe,
-  expect,
-  vi,
-  it,
-  beforeAll,
-  beforeEach,
-  describe,
-  expect,
-  it,
-  beforeEach,
-  beforeAll
-} from 'vitest';
+import { describe, expect, vi, it, beforeAll, beforeEach } from 'vitest';
 
 import PerformanceFixture from '#testSupport/fixtures/Performance';
 
 import ConcessionTypeBookingType from '#testSupport/fixtures/ConcessionTypeBookingType';
 import BookingFixture from '#testSupport/fixtures/Booking';
 import ConcessionType from '#testSupport/fixtures/ConcessionType';
-import TicketsMatrix from '~~/classes/TicketsMatrix';
-import Ticket from '~~/classes/Ticket';
-import Booking from '~~/classes/Booking';
+import TicketsMatrix from '~/app/classes/TicketsMatrix';
+import Ticket from '~/app/classes/Ticket';
+import Booking from '~/app/classes/Booking';
 describe('Booking Class', () => {
   /** @member {Booking} */
   let booking;

@@ -8,9 +8,9 @@ import {
   beforeEach,
   beforeAll
 } from 'vitest';
-import Booking from '~~/classes/Booking';
+import Booking from '~/app/classes/Booking';
 import BookingNavgiation from '@/components/booking/BookingNavigation.vue';
-import Stages from '@/pages/production/[slug]/book/-bookingStages';
+import Stages from '~/app/pages/production/[slug]/book/-bookingStages';
 
 describe('Booking Navigation', () => {
   let navigationComponent;

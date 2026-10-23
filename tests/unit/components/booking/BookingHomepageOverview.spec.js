@@ -2,7 +2,7 @@ import { mount } from '#testSupport/helpers';
 import { expect, describe, it, beforeEach } from 'vitest';
 import { NuxtLinkStub } from '#testSupport/stubs';
 
-import Booking from '~~/classes/Booking';
+import Booking from '~/app/classes/Booking';
 import BookingHomepageOverview from '@/components/booking/BookingHomepageOverview.vue';
 import ProductionFeaturedImage from '@/components/production/ProductionFeaturedImage.vue';
 import ProductionPosterImage from '@/components/production/ProductionPosterImage.vue';

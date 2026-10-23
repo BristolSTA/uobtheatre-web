@@ -1,4 +1,3 @@
-// https://v3.nuxtjs.org/api/configuration/nuxt.config
 import publicConfig from './config.public';
 import eslintPlugin from 'vite-plugin-eslint2';
 import tailwindcss from '@tailwindcss/vite';
@@ -10,7 +9,7 @@ const cssFiles = [
 ];
 
 // If we are NOT testing (cypress), we push the app styles
-if (process.env.MODE !== 'test') cssFiles.push('@/assets/css/main.css');
+if (process.env.MODE !== 'test') cssFiles.push('~/assets/css/main.css');
 
 export default defineNuxtConfig({
   devtools: { enabled: true },
@@ -155,6 +154,12 @@ export default defineNuxtConfig({
       colors: ['primary', 'secondary', 'info', 'success', 'warning', 'error']
     },
     colorMode: false
+  },
+
+  typescript: {
+    nodeTsConfig: {
+      include: ['../*.ts']
+    }
   },
 
   compatibilityDate: '2024-07-11'

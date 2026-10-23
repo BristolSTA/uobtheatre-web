@@ -10,7 +10,7 @@ import {
   beforeAll
 } from 'vitest';
 import Performance from '#testSupport/fixtures/Performance';
-import TicketsMatrix from '~~/classes/TicketsMatrix';
+import TicketsMatrix from '~/app/classes/TicketsMatrix';
 
 describe('TicketsMatrix', () => {
   let matrix;

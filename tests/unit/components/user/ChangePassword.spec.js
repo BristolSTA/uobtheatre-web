@@ -9,7 +9,7 @@ import GenericApolloResponse from '#testSupport/fixtures/support/GenericApolloRe
 import GenericMutationResponse from '#testSupport/fixtures/support/GenericMutationResponse';
 import GenericError from '#testSupport/fixtures/support/GenericError';
 import GenericErrorsResponse from '#testSupport/fixtures/support/GenericErrorsResponse';
-import { swalToast } from '~/utils/alerts';
+import { swalToast } from '~/app/utils/alerts';
 import { flushPromises } from '@vue/test-utils';
 
 describe('Change Password', () => {
