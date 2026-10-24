@@ -1,7 +1,7 @@
 import { expect, describe, it, beforeAll } from 'vitest';
 import { mount } from '#testSupport/helpers';
 
-import BookingCls from '@/utils/domain/Booking';
+import BookingCls from '~/utils/classes/Booking';
 
 import AudienceWarningsStage from '@/pages/production/[slug]/book/[performanceId]/warnings.vue';
 import Production from '#testSupport/fixtures/Production';

@@ -24,7 +24,7 @@
 import lo from 'lodash';
 
 import ErrorHelper from '../ErrorHelper.vue';
-import Errors from '~/utils/domain/Errors.ts';
+import Errors from '~/utils/classes/Errors.ts';
 
 export default {
   name: 'TextInput',

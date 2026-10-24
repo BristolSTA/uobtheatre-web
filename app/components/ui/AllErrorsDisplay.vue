@@ -13,7 +13,7 @@
 </template>
 
 <script>
-import Errors from '~/utils/domain/Errors';
+import Errors from '~/utils/classes/Errors';
 export default {
   props: {
     errors: {

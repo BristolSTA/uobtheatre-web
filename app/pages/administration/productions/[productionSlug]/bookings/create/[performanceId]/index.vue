@@ -52,8 +52,8 @@
 import FullPerformanceAndTicketOptionsQuery from '@/graphql/queries/FullPerformanceAndTicketOptions.gql';
 import BookingMutation from '@/graphql/mutations/booking/Booking.gql';
 import PayBookingMutation from '@/graphql/mutations/booking/PayBooking.gql';
-import TicketsMatrix from '~/utils/domain/TicketsMatrix';
-import Booking from '~/utils/domain/Booking';
+import TicketsMatrix from '~/utils/classes/TicketsMatrix';
+import Booking from '~/utils/classes/Booking';
 import TicketsEditor from '@/components/booking/editor/TicketsEditor.vue';
 
 import FormLabel from '@/components/ui/FormLabel.vue';

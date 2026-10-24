@@ -1,5 +1,5 @@
 import type { TicketQRCodeData } from '~/types/ticket';
-import Ticket from '~/utils/domain/Ticket';
+import Ticket from '~/utils/classes/Ticket';
 import InvalidTicketQRCodeException from '~/utils/errors/InvalidTicketQRCodeException';
 
 export default function useHardwareTicketScanner() {

@@ -6,7 +6,7 @@ import {
   type BoxOfficePaymentDevicesQuery
 } from '~/graphql/codegen/operations.generated';
 import type { SquarePaymentDevice } from '~/graphql/codegen/base-types.generated';
-import Booking from '~/utils/domain/Booking';
+import Booking from '~/utils/classes/Booking';
 
 const locationCookieKey = 'uobtheatre-boxoffice-location';
 const lockdownModeStorageKey = 'uobtheatre-boxoffice-lockdown-mode';

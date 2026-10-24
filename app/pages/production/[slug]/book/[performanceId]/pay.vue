@@ -65,13 +65,13 @@
 <script>
 import Swal from 'sweetalert2';
 
-import Booking from '~/utils/domain/Booking';
+import Booking from '~/utils/classes/Booking';
 import AllErrorsDisplay from '@/components/ui/AllErrorsDisplay.vue';
 
 import { getValidationErrors, performMutation } from '~/utils/api';
 import { dateFormat } from '~/utils/datetime';
 import { swal } from '~/utils/alerts';
-import BookingStage from '~/utils/domain/BookingStage';
+import BookingStage from '~/utils/classes/BookingStage';
 import SquarePayment from '@/components/square/SquarePayment.vue';
 import LoadingContainer from '@/components/ui/LoadingContainer.vue';
 import { PayBookingDocument } from '~/graphql/codegen/operations.generated';

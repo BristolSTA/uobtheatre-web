@@ -1,5 +1,5 @@
-import type Booking from '~/utils/domain/Booking';
-import type Errors from '~/utils/domain/Errors';
+import type Booking from '~/utils/classes/Booking';
+import type Errors from '~/utils/classes/Errors';
 import {
   type BookingMutation,
   useBookingMutation

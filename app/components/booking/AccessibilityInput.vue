@@ -34,8 +34,8 @@
 </template>
 
 <script>
-import Booking from '~/utils/domain/Booking.ts';
-import Errors from '~/utils/domain/Errors.ts';
+import Booking from '~/utils/classes/Booking.ts';
+import Errors from '~/utils/classes/Errors.ts';
 import FormLabel from '../ui/FormLabel.vue';
 
 export default {

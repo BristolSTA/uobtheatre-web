@@ -74,8 +74,8 @@
 
 <script>
 import LoadingIcon from '../ui/UiLoadingIcon.vue';
-import Booking from '~/utils/domain/Booking.ts';
-import TicketMatrix from '~/utils/domain/TicketsMatrix.ts';
+import Booking from '~/utils/classes/Booking.ts';
+import TicketMatrix from '~/utils/classes/TicketsMatrix.ts';
 
 export default {
   components: { LoadingIcon },

@@ -81,8 +81,8 @@ import {
   getPreviousStage,
   getStageIndex
 } from './book/-bookingStages';
-import Booking from '~/utils/domain/Booking';
-import TicketsMatrix from '~/utils/domain/TicketsMatrix';
+import Booking from '~/utils/classes/Booking';
+import TicketsMatrix from '~/utils/classes/TicketsMatrix';
 import BookingNavigation from '@/components/booking/BookingNavigation.vue';
 import ProductionBanner from '@/components/production/ProductionBanner.vue';
 import ClickableLink from '@/components/ui/ClickableLink.vue';

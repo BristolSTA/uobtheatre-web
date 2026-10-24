@@ -2,7 +2,7 @@ import { expect, describe, it, beforeEach } from 'vitest';
 import { mount } from '#testSupport/helpers';
 
 import FakeBooking from '#testSupport/fixtures/Booking.js';
-import Booking from '@/utils/domain/Booking';
+import Booking from '~/utils/classes/Booking';
 import BookingPriceOverview from '@/components/booking/overview/BookingPriceOverview.vue';
 import PerformanceOverview from '@/components/booking/overview/PerformanceOverview.vue';
 import TicketsOverview from '@/components/booking/overview/TicketsOverview.vue';

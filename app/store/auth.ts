@@ -15,7 +15,7 @@ import {
   useAdminProductionUserPermissionsQuery,
   useAdminPerformanceProductionUserPermissionsQuery
 } from '~/graphql/codegen/operations.generated';
-import Errors from '~/utils/domain/Errors';
+import Errors from '~/utils/classes/Errors';
 import ValidationError from '~/utils/errors/ValidationError';
 import UnverifiedLoginError from '~/utils/errors/auth/UnverifiedLoginError';
 import useBoxOfficeStore from './box-office';

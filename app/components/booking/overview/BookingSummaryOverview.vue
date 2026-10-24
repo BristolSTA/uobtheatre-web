@@ -27,7 +27,7 @@
 
 <script>
 import OverviewBox from '../../ui/UiCard.vue';
-import Booking from '~/utils/domain/Booking.ts';
+import Booking from '~/utils/classes/Booking.ts';
 import { dateFormat } from '~/utils/datetime.ts';
 
 export default {

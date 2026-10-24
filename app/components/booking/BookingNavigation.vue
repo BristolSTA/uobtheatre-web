@@ -16,7 +16,7 @@
 </template>
 
 <script>
-import Booking from '~/utils/domain/Booking';
+import Booking from '~/utils/classes/Booking';
 import Stages, {
   getStageIndex
 } from '~/pages/production/[slug]/book/-bookingStages';

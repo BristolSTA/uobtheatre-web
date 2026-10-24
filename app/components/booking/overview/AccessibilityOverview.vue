@@ -106,7 +106,7 @@
 import Swal from 'sweetalert2';
 
 import OverviewBox from '../../ui/UiCard.vue';
-import Booking from '~/utils/domain/Booking.ts';
+import Booking from '~/utils/classes/Booking.ts';
 import UpdateBookingAccessibilityInfo from '@/graphql/mutations/booking/UpdateBookingAccessibilityInfo.gql';
 import { getValidationErrors, performMutation } from '~/utils/api.ts';
 import { successToast } from '~/utils/alerts.ts';

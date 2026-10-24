@@ -22,7 +22,7 @@ import { getValidationErrors } from '~/utils/api';
 import { swalToast } from '~/utils/alerts';
 
 import useAuthStore from '~/store/auth';
-import type Errors from '~/utils/domain/Errors';
+import type Errors from '~/utils/classes/Errors';
 
 definePageMeta({
   middleware: 'not-authed'

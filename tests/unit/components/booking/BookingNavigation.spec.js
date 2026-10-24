@@ -8,7 +8,7 @@ import {
   beforeEach,
   beforeAll
 } from 'vitest';
-import Booking from '@/utils/domain/Booking';
+import Booking from '~/utils/classes/Booking';
 import BookingNavgiation from '@/components/booking/BookingNavigation.vue';
 import Stages from '@/pages/production/[slug]/book/-bookingStages';
 

@@ -1,7 +1,7 @@
 import { mount, fixTextSpacing } from '#testSupport/helpers';
 import { expect, describe, it, beforeAll } from 'vitest';
 
-import Booking from '@/utils/domain/Booking';
+import Booking from '~/utils/classes/Booking';
 import BookingPriceOverview from '@/components/booking/overview/BookingPriceOverview.vue';
 import OverviewBox from '@/components/ui/UiCard.vue';
 

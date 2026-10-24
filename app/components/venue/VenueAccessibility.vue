@@ -51,7 +51,7 @@ import IconListItem from '../ui/UiIconListItem.vue';
 import OverviewBox from '../ui/UiCard.vue';
 import LoadingIcon from '@/components/ui/UiLoadingIcon.vue';
 
-import Errors from '~/utils/domain/Errors.ts';
+import Errors from '~/utils/classes/Errors.ts';
 
 export default {
   name: 'VenueAccessibility',

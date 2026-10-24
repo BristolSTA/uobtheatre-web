@@ -63,7 +63,7 @@
 
 <script lang="ts" setup>
 import InjectionKeys from '~/utils/injection-keys';
-import Ticket from '~/utils/domain/Ticket';
+import Ticket from '~/utils/classes/Ticket';
 import { handleTicketScan } from '~/utils/services/ticketScanService';
 import type {
   ICheckInState,

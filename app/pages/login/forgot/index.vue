@@ -38,7 +38,7 @@
 import { swal } from '~/utils/alerts';
 import { getValidationErrors } from '~/utils/api';
 
-import type Errors from '~/utils/domain/Errors';
+import type Errors from '~/utils/classes/Errors';
 import useAuthStore from '~/store/auth';
 
 definePageMeta({

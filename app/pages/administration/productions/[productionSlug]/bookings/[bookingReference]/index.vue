@@ -95,7 +95,7 @@ import VenueOverview from '@/components/booking/overview/VenueOverview.vue';
 import PaymentOverview from '@/components/booking/overview/PaymentOverview.vue';
 import TicketsOverview from '@/components/booking/overview/TicketsOverview.vue';
 import AccessibilityOverview from '@/components/booking/overview/AccessibilityOverview.vue';
-import Booking from '~/utils/domain/Booking';
+import Booking from '~/utils/classes/Booking';
 
 import TableRow from '@/components/ui/Tables/TableRow.vue';
 import TableHeadItem from '@/components/ui/Tables/TableHeadItem.vue';

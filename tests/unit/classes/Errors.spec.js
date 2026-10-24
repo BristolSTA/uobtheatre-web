@@ -1,5 +1,5 @@
 import { describe, expect, it, beforeEach } from 'vitest';
-import Errors from '@/utils/domain/Errors';
+import Errors from '~/utils/classes/Errors';
 
 describe('Errors', () => {
   let errors;

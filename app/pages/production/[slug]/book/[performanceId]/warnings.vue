@@ -142,8 +142,8 @@
 </template>
 
 <script>
-import BookingStage from '~/utils/domain/BookingStage';
-import Booking from '~/utils/domain/Booking';
+import BookingStage from '~/utils/classes/BookingStage';
+import Booking from '~/utils/classes/Booking';
 
 import ContentWarningsDisplay from '@/components/production/content-warnings/ContentWarningsDisplay.vue';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';

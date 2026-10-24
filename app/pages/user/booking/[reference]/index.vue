@@ -94,7 +94,7 @@
 </template>
 
 <script>
-import Booking from '~/utils/domain/Booking';
+import Booking from '~/utils/classes/Booking';
 import PaymentOverview from '@/components/booking/overview/PaymentOverview.vue';
 import BookingPerformanceOverview from '@/components/booking/overview/PerformanceOverview.vue';
 import TicketsOverview from '@/components/booking/overview/TicketsOverview.vue';

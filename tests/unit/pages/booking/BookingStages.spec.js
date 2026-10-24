@@ -1,6 +1,6 @@
 import { expect, describe, it } from 'vitest';
 
-import BookingStage from '@/utils/domain/BookingStage';
+import BookingStage from '~/utils/classes/BookingStage';
 import stages, {
   getNextStage,
   getPreviousStage,

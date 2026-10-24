@@ -286,7 +286,7 @@ import ImageInput from '../../ui/Input/ImageInput.vue';
 import FormLabel from '../../ui/FormLabel.vue';
 import RequiredStar from '~/components/ui/Form/RequiredStar.vue';
 import RichTextInput from '@/components/ui/Input/RichTextInput.vue';
-import Errors from '~/utils/domain/Errors.ts';
+import Errors from '~/utils/classes/Errors.ts';
 import imageUpload from '~/utils/services/imageUploadService.ts';
 import ErrorHelper from '@/components/ui/ErrorHelper.vue';
 import { swal } from '~/utils/alerts.ts';

@@ -1,5 +1,5 @@
 import { describe, expect, vi, it, beforeEach } from 'vitest';
-import BookingStage from '@/utils/domain/BookingStage';
+import BookingStage from '~/utils/classes/BookingStage';
 
 describe('BookingStage Class', () => {
   let stage;

@@ -250,7 +250,7 @@ import { catchOnly, getValidationErrors } from '~/utils/api.ts';
 import { swalToast, successToast } from '~/utils/alerts.ts';
 import ValidationError from '~/utils/errors/ValidationError.ts';
 import UnverifiedLoginError from '~/utils/errors/auth/UnverifiedLoginError.js';
-import Errors from '~/utils/domain/Errors.ts';
+import Errors from '~/utils/classes/Errors.ts';
 
 defineProps({
   loginMode: { type: Boolean, default: true }

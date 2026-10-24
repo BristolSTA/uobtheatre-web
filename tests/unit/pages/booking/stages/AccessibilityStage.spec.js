@@ -1,9 +1,9 @@
 import { expect, describe, it, beforeEach } from 'vitest';
 import { mount } from '#testSupport/helpers';
 
-import Booking from '@/utils/domain/Booking';
-import Ticket from '@/utils/domain/Ticket';
-import TicketsMatrix from '@/utils/domain/TicketsMatrix';
+import Booking from '~/utils/classes/Booking';
+import Ticket from '~/utils/classes/Ticket';
+import TicketsMatrix from '~/utils/classes/TicketsMatrix';
 import TicketSelectionStage from '@/pages/production/[slug]/book/[performanceId]/tickets.vue';
 import SelectedTicketsTable from '@/components/booking/BookingSelectedTicketsTable.vue';
 import TicketOptions from '@/components/booking/TicketOptions.vue';

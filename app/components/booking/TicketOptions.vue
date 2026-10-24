@@ -34,9 +34,9 @@
 <script>
 import lo from 'lodash';
 
-import Booking from '~/utils/domain/Booking';
-import Ticket from '~/utils/domain/Ticket';
-import TicketMatrix from '~/utils/domain/TicketsMatrix';
+import Booking from '~/utils/classes/Booking';
+import Ticket from '~/utils/classes/Ticket';
+import TicketMatrix from '~/utils/classes/TicketsMatrix';
 import SeatGroup from '@/components/booking/SeatGroup.vue';
 
 export default {

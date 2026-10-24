@@ -59,8 +59,8 @@
 </template>
 
 <script lang="ts" setup>
-import type Errors from '~/utils/domain/Errors';
-import TicketsMatrix from '~/utils/domain/TicketsMatrix';
+import type Errors from '~/utils/classes/Errors';
+import TicketsMatrix from '~/utils/classes/TicketsMatrix';
 import { useFullPerformanceAndTicketOptionsQuery } from '~/graphql/codegen/operations.generated';
 import { upsertBooking } from '~/utils/services/bookingMutationService';
 import useBoxOfficeStore from '~/store/box-office';

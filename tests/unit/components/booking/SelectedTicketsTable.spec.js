@@ -2,8 +2,8 @@ import { mount } from '#testSupport/helpers';
 import { expect, describe, it, beforeEach } from 'vitest';
 import FullBooking from '#testSupport/fixtures/instances/FullBooking';
 import SelectedTicketsTable from '@/components/booking/BookingSelectedTicketsTable.vue';
-import Booking from '@/utils/domain/Booking';
-import TicketsMatrix from '@/utils/domain/TicketsMatrix';
+import Booking from '~/utils/classes/Booking';
+import TicketsMatrix from '~/utils/classes/TicketsMatrix';
 
 describe('Selected Tickets Table', () => {
   let component;

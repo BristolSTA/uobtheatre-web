@@ -11,7 +11,7 @@ import Carousel from '@/components/ui/UiCarousel.vue';
 import Home from '@/pages/index.vue';
 import { flushPromises } from '@vue/test-utils';
 
-import Booking from '@/utils/domain/Booking';
+import Booking from '~/utils/classes/Booking';
 import FullBooking from '#testSupport/fixtures/instances/FullBooking';
 import BookingHomepageOverview from '@/components/booking/BookingHomepageOverview.vue';
 

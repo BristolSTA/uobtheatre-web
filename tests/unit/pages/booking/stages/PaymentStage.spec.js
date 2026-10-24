@@ -7,7 +7,7 @@ import {
   GenericError
 } from '#testSupport/helpers/api';
 
-import Booking from '@/utils/domain/Booking';
+import Booking from '~/utils/classes/Booking';
 import PagementStage from '@/pages/production/[slug]/book/[performanceId]/pay.vue';
 
 import Payment from '#testSupport/fixtures/Payment';
