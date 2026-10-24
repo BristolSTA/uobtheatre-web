@@ -1,12 +1,4 @@
-import {
-  expect,
-  vi,
-  describe,
-  expect,
-  it,
-  beforeEach,
-  beforeAll
-} from 'vitest';
+import { expect, vi, describe, it, beforeEach } from 'vitest';
 import { mount } from '#testSupport/helpers';
 import {
   GenericApolloResponse,

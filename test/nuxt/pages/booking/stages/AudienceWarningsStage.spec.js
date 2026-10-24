@@ -4,7 +4,7 @@ import { mount } from '#testSupport/helpers';
 import BookingCls from '~/utils/classes/Booking';
 
 import AudienceWarningsStage from '@/pages/production/[slug]/book/[performanceId]/warnings.vue';
-import Production from '#testSupport/fixtures/Production';
+import Production from '~~/test/support/fixtures/Production';
 import Booking from '#testSupport/fixtures/Booking';
 
 describe('Audience Warnings Stage', () => {
@@ -38,8 +38,9 @@ describe('Audience Warnings Stage', () => {
     });
 
     it('displays the content warnings', () => {
-      expect(warningComponent.find({ ref: 'perf-warnings' }).exists()).to.be
-        .true;
+      expect(
+        warningComponent.find({ ref: 'perf-warnings' }).exists()
+      ).toBeTruthy();
       expect(warningComponent.find({ ref: 'warnings' }).exists()).toBeTruthy();
     });
 

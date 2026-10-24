@@ -1,7 +1,7 @@
 import { mount } from '#testSupport/helpers';
 import { expect, describe, it, beforeEach } from 'vitest';
 import { fixTextSpacing } from '#testSupport/helpers';
-import Performance from '#testSupport/fixtures/Performance';
+import Performance from '~~/test/support/fixtures/Performance';
 import Ticket from '~/utils/classes/Ticket';
 import ConcessionType from '@/components/booking/ConcessionType.vue';
 import GroupTicketButton from '@/components/booking/GroupTicketButton.vue';

@@ -12,7 +12,7 @@ import FullBooking from '#testSupport/fixtures/instances/FullBooking';
 import {
   GenericApolloResponse,
   GenericMutationResponse
-} from '#testSupport/helpers/api';
+} from '~~/test/support/helpers/api';
 import { flushPromises } from '@vue/test-utils';
 
 describe('Accessibility Stage', () => {

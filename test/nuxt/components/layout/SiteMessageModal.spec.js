@@ -1,9 +1,9 @@
 import { mount } from '#testSupport/helpers';
 
 import siteMessageModal from '@/components/layout/LayoutSiteMessageModal.vue';
-import SiteMessage from '../../support/fixtures/SiteMessage';
+import SiteMessage from '../../../support/fixtures/SiteMessage';
 import { vi, describe, expect, it, beforeEach, afterEach } from 'vitest';
-import { GenericNodeConnection } from '../../support/helpers/api';
+import { GenericNodeConnection } from '../../../support/helpers/api';
 
 import cookie from 'js-cookie';
 

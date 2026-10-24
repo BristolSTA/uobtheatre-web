@@ -21,16 +21,21 @@ export const alias: Record<string, string> = {
 };
 
 export default defineConfig({
-  resolve: {
-    alias
-  },
   test: {
     projects: [
+      {
+        extends: true,
+        test: {
+          name: 'unit',
+          include: ['test/unit/**/*.{test,spec}.{ts,js}'],
+          environment: 'jsdom'
+        }
+      },
       await defineVitestProject({
         extends: true,
         test: {
           name: 'nuxt',
-          include: ['tests/unit/**/*.{test,spec}.{ts,js}'],
+          include: ['test/nuxt/**/*.{test,spec}.{ts,js}'],
           environment: 'nuxt'
         }
       })
@@ -43,7 +48,6 @@ export default defineConfig({
         'app/layouts/**',
         'app/middleware/**',
         'app/pages/**',
-        'app/plugins/**',
         'app/store/**',
         'app/utils/**'
       ],

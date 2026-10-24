@@ -1,7 +1,7 @@
 import { mount } from '#testSupport/helpers';
 import { expect, describe, it, beforeEach } from 'vitest';
 
-import Performance from '#testSupport/fixtures/Performance';
+import Performance from '~~/test/support/fixtures/Performance';
 import GroupTicketButton from '@/components/booking/GroupTicketButton.vue';
 
 describe('Group Ticket Button', () => {

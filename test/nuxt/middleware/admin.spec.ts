@@ -4,7 +4,7 @@ import {
   loadMiddleware,
   stubNavigateTo,
   mockAuthStore
-} from '../support/middleware';
+} from '../../support/middleware';
 
 describe('middleware: admin', () => {
   beforeEach(() => {

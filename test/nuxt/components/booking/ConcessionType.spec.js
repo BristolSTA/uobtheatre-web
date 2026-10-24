@@ -1,7 +1,7 @@
 import { mount } from '#testSupport/helpers';
 import { expect, describe, it, beforeEach } from 'vitest';
 
-import PerformanceSeatGroup from '#testSupport/fixtures/PerformanceSeatGroup';
+import PerformanceSeatGroup from '~~/test/support/fixtures/PerformanceSeatGroup';
 import Ticket from '~/utils/classes/Ticket';
 import ConcessionType from '@/components/booking/ConcessionType.vue';
 

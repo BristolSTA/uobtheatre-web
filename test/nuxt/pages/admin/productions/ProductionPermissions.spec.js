@@ -2,11 +2,11 @@ import { vi, expect, describe, it, beforeEach } from 'vitest';
 import MatchMediaMock from 'vitest-matchmedia-mock';
 
 import { mount } from '#testSupport/helpers';
-import { GenericApolloResponse } from '#testSupport/helpers/api';
+import { GenericApolloResponse } from '~~/test/support/helpers/api';
 import { flushPromises } from '@vue/test-utils';
 
 import ProductionPermissionPage from '@/pages/administration/productions/[productionSlug]/permissions.vue';
-import ProductionPermissions from '../../../support/fixtures/ProductionPermissions';
+import ProductionPermissions from '../../../../support/fixtures/ProductionPermissions';
 import PermissionsAssigner from '@/components/admin/permissions/PermissionsAssigner.vue';
 import AdminPage from '@/components/admin/AdminPage.vue';
 import GenericMutationResponse from '#testSupport/fixtures/support/GenericMutationResponse';

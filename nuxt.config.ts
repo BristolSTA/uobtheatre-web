@@ -27,9 +27,7 @@ export default defineNuxtConfig({
 
   alias: {
     // Alias to help imports in tests, only in Nuxt app context
-    '#testSupport': fileURLToPath(
-      new URL('./tests/unit/support', import.meta.url)
-    )
+    '#testSupport': fileURLToPath(new URL('./test/support', import.meta.url))
   },
 
   // Define third party plugins/modules we are using
@@ -159,11 +157,21 @@ export default defineNuxtConfig({
 
   typescript: {
     tsConfig: {
-      // We use 'Unit Tests' as Nuxt uses 'Nuxt Tests', so we need to include them in the App context
-      include: ['../tests/unit/**/*']
+      // It's still useful to us to include the unit tests in the Nuxt app context so we can import easily
+      //include: ['../test/unit/**/*', '../test/support/**/*']
     },
     nodeTsConfig: {
       // Ensures various config files are included in TypeScript so they can import stuff
+      compilerOptions: {
+        paths: {
+          '#testSupport': [
+            fileURLToPath(new URL('./test/support', import.meta.url))
+          ],
+          '#testSupport/': [
+            fileURLToPath(new URL('./test/support/*', import.meta.url))
+          ]
+        }
+      },
       include: ['../*.ts']
     }
   },

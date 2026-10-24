@@ -2,7 +2,7 @@ import { mount } from '#testSupport/helpers';
 import { expect, describe, it } from 'vitest';
 
 import ProductionDraftWarningBannerVue from '@/components/production/ProductionDraftWarningBanner.vue';
-import Production from '../../support/fixtures/Production';
+import Production from '../../../support/fixtures/Production';
 
 describe('Production draft warning banner', () => {
   let draftWarningBannerComponent;
