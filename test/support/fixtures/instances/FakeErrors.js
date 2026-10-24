@@ -1,4 +1,4 @@
-import GenericError from '../support/GenericError';
+import GenericError from '#testSupport/GenericError';
 import Errors from '~/utils/classes/Errors';
 
 /**

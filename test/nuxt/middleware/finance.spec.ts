@@ -1,10 +1,10 @@
-import { vi, expect } from 'vitest';
+import { vi, expect, describe, beforeEach, it } from 'vitest';
 import {
   stubDefineNuxtRouteMiddleware,
   loadMiddleware,
   stubNavigateTo,
   mockAuthStore
-} from '../../support/middleware';
+} from '#testSupport/middleware';
 
 describe('middleware: finance', () => {
   beforeEach(() => {

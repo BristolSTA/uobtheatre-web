@@ -1,9 +1,9 @@
 import { mount } from '@vue/test-utils';
 
 import MaintenanceBanner from '@/components/layout/LayoutMaintenanceBanner.vue';
-import SiteMessage from '../../../support/fixtures/SiteMessage';
+import SiteMessage from '#testSupport/fixtures/SiteMessage';
 import { vi, describe, expect, it, afterEach } from 'vitest';
-import { GenericNodeConnection } from '../../../support/helpers/api';
+import { GenericNodeConnection } from '#testSupport/helpers/api';
 
 import cookie from 'js-cookie';
 

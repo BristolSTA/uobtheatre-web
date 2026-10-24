@@ -14,8 +14,8 @@ export const alias: Record<string, string> = {
   '@/': r('./app/'),
   '@@': r('./app'),
   '@@/': r('./app/'),
-  '#testSupport': r('./tests/unit/support'),
-  '#testSupport/': r('./tests/unit/support/'),
+  '#testSupport': r('./test/support'),
+  '#testSupport/': r('./test/support/'),
   assets: r('./app/assets'),
   public: r('./app/public')
 };
@@ -24,11 +24,15 @@ export default defineConfig({
   test: {
     projects: [
       {
-        extends: true,
         test: {
+          alias: alias,
           name: 'unit',
           include: ['test/unit/**/*.{test,spec}.{ts,js}'],
-          environment: 'jsdom'
+          environment: 'jsdom',
+          typecheck: {
+            // Use the Node tsconfig for type checking and import resolution
+            tsconfig: './.nuxt/tsconfig.node.json'
+          }
         }
       },
       await defineVitestProject({

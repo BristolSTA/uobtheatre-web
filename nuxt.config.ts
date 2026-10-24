@@ -156,23 +156,22 @@ export default defineNuxtConfig({
   },
 
   typescript: {
-    tsConfig: {
-      // It's still useful to us to include the unit tests in the Nuxt app context so we can import easily
-      //include: ['../test/unit/**/*', '../test/support/**/*']
-    },
+    // Everything in ./app/ and ./test/nuxt/ is run in the Nuxt tsconfig context
+    // Unit & E2E tests, as well as setup scripts for DevEnv tools, uses the Node tsconfig context
+    // This is to prevent these tests seeming to allow Nuxt-specific auto-imports, which they don't when run!
+    // vitest.config.mts forces the Node tsconfig context for unit tests, as they otherwise run outside either context
     nodeTsConfig: {
-      // Ensures various config files are included in TypeScript so they can import stuff
       compilerOptions: {
         paths: {
           '#testSupport': [
             fileURLToPath(new URL('./test/support', import.meta.url))
           ],
-          '#testSupport/': [
+          '#testSupport/*': [
             fileURLToPath(new URL('./test/support/*', import.meta.url))
           ]
         }
       },
-      include: ['../*.ts']
+      include: ['../*.ts', '../test/support/**/*', '../test/unit/**/*']
     }
   },
 

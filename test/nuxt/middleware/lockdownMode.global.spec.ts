@@ -5,7 +5,7 @@ import {
   stubNavigateTo,
   mockAuthStore,
   mockBoxOfficeStore
-} from '../support/middleware';
+} from '#testSupport/middleware';
 
 describe('middleware: lockdown-mode.global', () => {
   beforeEach(() => {

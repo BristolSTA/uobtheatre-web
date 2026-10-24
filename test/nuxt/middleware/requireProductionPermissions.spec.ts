@@ -5,7 +5,7 @@ import {
   stubCreateSafeErrorDeps,
   mockAuthStoreWithPermissionMethod,
   loadMiddleware
-} from '../support/middleware';
+} from '#testSupport/middleware';
 
 describe('middleware: require-production-permissions', () => {
   let abortNavigationMock: ReturnType<typeof vi.fn>;

@@ -4,7 +4,7 @@ export default defineConfig({
   e2e: {
     baseUrl: 'http://localhost:3000',
     watchForFileChanges: false,
-    supportFile: './tests/e2e/support/index.js',
-    specPattern: './tests/e2e/specs/**/*.cy.js'
+    supportFile: './test/e2e/support/index.js',
+    specPattern: './test/e2e/specs/**/*.cy.js'
   }
 });

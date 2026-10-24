@@ -10,7 +10,7 @@ export default withNuxt(
   [
     {
       name: 'local global ignores',
-      ignores: ['./tests/unit/test.spec.example.js', './.github/**']
+      ignores: ['./.github/**']
     },
     // @nuxt/eslint lays out base rules, but we want to add a few more and override some of them. This is the recommended way to do that.
     {
@@ -28,7 +28,7 @@ export default withNuxt(
     },
     {
       name: 'cypress',
-      files: ['tests/e2e/**/*.js'],
+      files: ['test/e2e/**/*.js'],
       plugins: {
         cypress: pluginCypress
       },
@@ -38,7 +38,7 @@ export default withNuxt(
     },
     {
       name: 'vitest',
-      files: ['tests/unit/**/*.js', 'tests/unit/**/*.ts'],
+      files: ['test/unit/**/*.{js,ts}', 'test/nuxt/**/*.{js,ts}'],
       plugins: {
         vitest: vitest
       },

@@ -5,7 +5,7 @@ import {
   stubCreateSafeErrorDeps,
   mockAuthStoreWithPermissionMethod,
   loadMiddleware
-} from '../support/middleware';
+} from '#testSupport/middleware';
 
 describe('middleware: require-performance-production-permissions', () => {
   let abortNavigationMock;

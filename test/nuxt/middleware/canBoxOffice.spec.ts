@@ -4,7 +4,7 @@ import {
   loadMiddleware,
   stubNavigateTo,
   mockAuthStore
-} from '../../support/middleware';
+} from '#testSupport/middleware';
 
 describe('middleware: can-boxoffice', () => {
   beforeEach(() => {
