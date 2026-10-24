@@ -1,16 +1,6 @@
-import {
-  describe,
-  expect,
-  it,
-  beforeEach,
-  describe,
-  expect,
-  it,
-  beforeEach,
-  beforeAll
-} from 'vitest';
+import { describe, expect, it, beforeEach } from 'vitest';
 import Performance from '#testSupport/fixtures/Performance';
-import TicketsMatrix from '~/app/classes/TicketsMatrix';
+import TicketsMatrix from '@/utils/domain/TicketsMatrix';
 
 describe('TicketsMatrix', () => {
   let matrix;

@@ -1,6 +1,6 @@
 import publicConfig from './config.public';
-import eslintPlugin from 'vite-plugin-eslint2';
 import tailwindcss from '@tailwindcss/vite';
+import { fileURLToPath } from 'node:url';
 
 // Define CSS Files to Bundle
 const cssFiles = [
@@ -25,10 +25,11 @@ export default defineNuxtConfig({
     }
   },
 
-  // Define aliases
   alias: {
-    '#testSupport': './tests/unit/support',
-    '#testSupport/*': './tests/unit/support/*'
+    // Alias to help imports in tests, only in Nuxt app context
+    '#testSupport': fileURLToPath(
+      new URL('./tests/unit/support', import.meta.url)
+    )
   },
 
   // Define third party plugins/modules we are using
@@ -105,7 +106,7 @@ export default defineNuxtConfig({
 
   // Vite configuration
   vite: {
-    plugins: [eslintPlugin(), tailwindcss()]
+    plugins: [tailwindcss()]
   },
 
   // Disable Server-Side-Rendering
@@ -157,7 +158,12 @@ export default defineNuxtConfig({
   },
 
   typescript: {
+    tsConfig: {
+      // We use 'Unit Tests' as Nuxt uses 'Nuxt Tests', so we need to include them in the App context
+      include: ['../tests/unit/**/*']
+    },
     nodeTsConfig: {
+      // Ensures various config files are included in TypeScript so they can import stuff
       include: ['../*.ts']
     }
   },

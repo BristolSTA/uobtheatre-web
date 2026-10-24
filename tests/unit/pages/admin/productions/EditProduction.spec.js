@@ -4,20 +4,20 @@ import { mount } from '#testSupport/helpers';
 
 import MatchMediaMock from 'vitest-matchmedia-mock';
 
-import Production from '../../../support/fixtures/Production';
-import Society from '../../../support/fixtures/Society';
+import Production from '#testSupport/fixtures/Production';
+import Society from '#testSupport//fixtures/Society';
 import ProductionEditPage from '@/pages/administration/productions/[productionSlug]/edit.vue';
 import ProductionEditor from '@/components/production/editor/ProductionEditor.vue';
 import {
   GenericApolloResponse,
   GenericMutationResponse,
   GenericNodeConnection
-} from '~/tests/unit/support/helpers/api';
+} from '#testSupport/helpers/api';
 
-import { successToast, loadingSwal } from '~/app/utils/alerts';
+import { successToast, loadingSwal } from '@/utils/alerts';
 import Swal from 'sweetalert2';
 
-vi.mock('@/services/imageUploadService', () => ({
+vi.mock('@/utils/services/imageUploadService', () => ({
   default: vi.fn().mockResolvedValue({
     global_id: 'image_123'
   })

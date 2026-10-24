@@ -18,10 +18,10 @@
 
 <script lang="ts" setup>
 import TicketOptions from '../TicketOptions.vue';
-import type Booking from '~/classes/Booking.ts';
-import type TicketsMatrix from '~/classes/TicketsMatrix.ts';
+import type Booking from '~/utils/domain/Booking.ts';
+import type TicketsMatrix from '~/utils/domain/TicketsMatrix.ts';
 import AllErrorsDisplay from '@/components/ui/AllErrorsDisplay.vue';
-import type Errors from '~/classes/Errors.ts';
+import type Errors from '~/utils/domain/Errors.ts';
 
 withDefaults(
   defineProps<{

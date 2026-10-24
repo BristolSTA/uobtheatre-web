@@ -108,7 +108,7 @@ import TableRowItem from '@/components/ui/Tables/TableRowItem.vue';
 
 import SortIcon from '@/components/ui/SortIcon.vue';
 import AdminProductionLookupQuery from '@/graphql/queries/admin/productions/AdminProductionLookup.gql';
-import BookingStatusEnum from '~/enums/PayableStatusEnum';
+import BookingStatusEnum from '~/utils/enums/PayableStatusEnum';
 import { dateFormat } from '~/utils/datetime';
 
 export default defineNuxtComponent({

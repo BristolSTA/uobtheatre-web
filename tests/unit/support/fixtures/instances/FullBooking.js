@@ -1,4 +1,4 @@
-import PriceBreakdownTicket from '../PriceBreakdownTicket';
+import PriceBreakdownTicket from '#testSupport/fixtures/PriceBreakdownTicket';
 import bookingFixture from '#testSupport/fixtures/Booking';
 import PerformanceSeatGroup from '#testSupport/fixtures/PerformanceSeatGroup';
 import ConcessionTypeBookingType from '#testSupport/fixtures/ConcessionTypeBookingType';

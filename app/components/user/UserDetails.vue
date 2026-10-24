@@ -118,7 +118,7 @@ import gql from 'graphql-tag';
 import LoadingContainer from '../ui/LoadingContainer.vue';
 import ChangeEmail from './ChangeEmail.vue';
 import ChangePassword from './ChangePassword.vue';
-import TextInput from '~~/components/ui/Input/UiInputText.vue';
+import TextInput from '@/components/ui/Input/UiInputText.vue';
 import { swalToast } from '~/utils/alerts.ts';
 import { performMutation, getValidationErrors } from '~/utils/api.ts';
 import ErrorsPartial from '~/graphql/partials/ErrorsPartial.js';

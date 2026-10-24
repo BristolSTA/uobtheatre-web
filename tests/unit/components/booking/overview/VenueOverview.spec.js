@@ -2,7 +2,7 @@ import { mount, fixTextSpacing } from '#testSupport/helpers';
 import { NuxtLinkStub } from '#testSupport/stubs';
 import { expect, describe, it, beforeEach } from 'vitest';
 
-import OverviewBox from '~~/components/ui/UiCard.vue';
+import OverviewBox from '@/components/ui/UiCard.vue';
 import VenueOverview from '@/components/booking/overview/VenueOverview.vue';
 
 import Venue from '#testSupport/fixtures/Venue';

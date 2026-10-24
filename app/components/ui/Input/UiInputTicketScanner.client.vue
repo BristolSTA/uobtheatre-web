@@ -11,8 +11,8 @@
 
 <script lang="ts" setup>
 import { QrcodeStream, type DetectedBarcode } from 'vue-qrcode-reader';
-import Ticket from '~/classes/Ticket';
-import InvalidTicketQRCodeException from '~/exceptions/InvalidTicketQRCodeException';
+import Ticket from '~/utils/domain/Ticket';
+import InvalidTicketQRCodeException from '~/utils/errors/InvalidTicketQRCodeException';
 import type { TicketQRCodeData } from '~/types/ticket';
 
 const props = withDefaults(

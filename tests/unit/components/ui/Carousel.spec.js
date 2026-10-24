@@ -1,6 +1,6 @@
 import { expect, vi, describe, it, beforeEach } from 'vitest';
 
-import Carousel from '~~/components/ui/UiCarousel.vue';
+import Carousel from '@/components/ui/UiCarousel.vue';
 import { mount } from '@vue/test-utils';
 import Society from '#testSupport/fixtures/Society';
 

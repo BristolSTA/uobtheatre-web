@@ -127,8 +127,8 @@
 
 <script>
 import SocietyDetailQuery from '@/graphql/queries/SocietyDetail.gql';
-import TipTapOutput from '~~/components/ui/UiTipTapOutput.vue';
-import { dateFormat } from '~/utils/datetime';
+import TipTapOutput from '@/components/ui/UiTipTapOutput.vue';
+import { dateFormat } from '@/utils/datetime';
 import LayoutInfoPage from '@/components/layout/LayoutInfoPage.vue';
 
 export default defineNuxtComponent({

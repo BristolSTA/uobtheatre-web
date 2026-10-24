@@ -105,7 +105,7 @@ import type {
   IDetailedBookingTicket,
   ISimpleBooking
 } from '~/types/box-office';
-import { mutateTicketCheckInState as mutateTicketCheckInStateOperation } from '~/services/ticketScanService';
+import { mutateTicketCheckInState as mutateTicketCheckInStateOperation } from '~/utils/services/ticketScanService';
 import {
   BoxOfficePerformanceBookingDocument,
   type BoxOfficePerformanceBookingQuery,

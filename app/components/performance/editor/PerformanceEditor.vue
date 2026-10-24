@@ -342,7 +342,7 @@ import SeatGroup from './SeatGroup.vue';
 import ConcessionType from './ConcessionType.vue';
 import PriceMatrix from './PriceMatrix.vue';
 import ErrorHelper from '@/components/ui/ErrorHelper.vue';
-import Errors from '~/classes/Errors.ts';
+import Errors from '~/utils/domain/Errors.ts';
 import { getValidationErrors, performMutation } from '~/utils/api.ts';
 import { swal } from '~/utils/alerts.ts';
 import { dateFormat } from '~/utils/datetime.ts';

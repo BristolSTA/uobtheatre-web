@@ -6,18 +6,18 @@ const r = (p: string) => resolve(__dirname, p);
 
 // Define a set of module aliases to file directories (Mirrors the .nuxt/tsconfig.json's compiler "paths")
 export const alias: Record<string, string> = {
-  '~': r('.'),
-  '~/': r('./'),
-  '~~': r('.'),
-  '~~/': r('./'),
-  '@@': r('.'),
-  '@': r('.'),
-  '@/': r('./'),
-  '@@/': r('./'),
+  '~': r('./app'),
+  '~/': r('./app/'),
+  '~~': r('./app'),
+  '~~/': r('./app/'),
+  '@': r('./app'),
+  '@/': r('./app/'),
+  '@@': r('./app'),
+  '@@/': r('./app/'),
   '#testSupport': r('./tests/unit/support'),
-  '#tailwind-config': r('./tailwind.config'),
-  assets: r('./assets'),
-  public: r('./public')
+  '#testSupport/': r('./tests/unit/support/'),
+  assets: r('./app/assets'),
+  public: r('./app/public')
 };
 
 export default defineConfig({
@@ -38,17 +38,12 @@ export default defineConfig({
     restoreMocks: true,
     coverage: {
       include: [
-        'app/classes/**',
         'app/components/**',
         'app/composables/**',
-        'app/enums/**',
-        'app/errors/**',
-        'app/exceptions/**',
         'app/layouts/**',
         'app/middleware/**',
         'app/pages/**',
         'app/plugins/**',
-        'app/services/**',
         'app/store/**',
         'app/utils/**'
       ],

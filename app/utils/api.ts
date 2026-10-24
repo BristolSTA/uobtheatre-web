@@ -1,7 +1,7 @@
 import type { UseMutationReturn, UseQueryReturn } from '@vue/apollo-composable';
 import type { GqlErrorUnion } from '~/graphql/codegen/base-types.generated';
-import Errors from '~/classes/Errors';
-import ValidationError from '~/errors/ValidationError';
+import Errors from '~/utils/domain/Errors';
+import ValidationError from '~/utils/errors/ValidationError';
 import type { ApolloQueryResult, OperationVariables } from '@apollo/client';
 // TODO: Type all the things
 /**

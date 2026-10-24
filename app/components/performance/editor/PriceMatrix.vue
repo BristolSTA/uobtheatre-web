@@ -103,7 +103,7 @@
 <script>
 /* eslint-disable vue/no-unused-components */
 import FormLabel from '@/components/ui/FormLabel.vue';
-import Badge from '~~/components/ui/UiBadge.vue';
+import Badge from '@/components/ui/UiBadge.vue';
 import CurrencyInput from '@/components/ui/Input/CurrencyInput.vue';
 import PercentageInput from '@/components/ui/Input/PercentageInput.vue';
 import { getSingleDiscounts as singleDiscountsFn } from '~/utils/performance';

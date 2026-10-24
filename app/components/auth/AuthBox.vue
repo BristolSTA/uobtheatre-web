@@ -248,9 +248,9 @@ import UiFormLabel from '@/components/ui/FormLabel.vue';
 import useAuthStore from '~/store/auth.ts';
 import { catchOnly, getValidationErrors } from '~/utils/api.ts';
 import { swalToast, successToast } from '~/utils/alerts.ts';
-import ValidationError from '~/errors/ValidationError.ts';
-import UnverifiedLoginError from '~/errors/auth/UnverifiedLoginError.js';
-import Errors from '~/classes/Errors.ts';
+import ValidationError from '~/utils/errors/ValidationError.ts';
+import UnverifiedLoginError from '~/utils/errors/auth/UnverifiedLoginError.js';
+import Errors from '~/utils/domain/Errors.ts';
 
 defineProps({
   loginMode: { type: Boolean, default: true }

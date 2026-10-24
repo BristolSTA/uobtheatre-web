@@ -99,7 +99,7 @@
 </template>
 
 <script lang="ts" setup>
-import Booking from '~/classes/Booking';
+import Booking from '~/utils/domain/Booking';
 import useBoxOfficeStore from '~/store/box-office';
 import type { IdInput } from '~/types/generic';
 import {
@@ -113,9 +113,9 @@ import {
   PaymentProvider,
   BookingsBookingStatusChoices
 } from '~/graphql/codegen/base-types.generated';
-import type Errors from '~/classes/Errors';
+import type Errors from '~/utils/domain/Errors';
 import { DateTime } from 'luxon';
-import { mutateTicketCheckInState } from '~/services/ticketScanService';
+import { mutateTicketCheckInState } from '~/utils/services/ticketScanService';
 
 const enabledMethods = {
   cash: true,

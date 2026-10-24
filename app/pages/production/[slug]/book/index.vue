@@ -7,7 +7,7 @@
 </template>
 
 <script>
-import BookingStage from '~/classes/BookingStage';
+import BookingStage from '~/utils/domain/BookingStage';
 import TimeGroupedPerformanceSelector from '@/components/performance/TimeGroupedPerformanceSelector.vue';
 const stageInfo = new BookingStage({
   name: 'Select Performance',

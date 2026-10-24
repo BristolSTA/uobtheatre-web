@@ -15,9 +15,9 @@ import {
   useAdminProductionUserPermissionsQuery,
   useAdminPerformanceProductionUserPermissionsQuery
 } from '~/graphql/codegen/operations.generated';
-import Errors from '~/classes/Errors';
-import ValidationError from '~/errors/ValidationError';
-import UnverifiedLoginError from '~/errors/auth/UnverifiedLoginError';
+import Errors from '~/utils/domain/Errors';
+import ValidationError from '~/utils/errors/ValidationError';
+import UnverifiedLoginError from '~/utils/errors/auth/UnverifiedLoginError';
 import useBoxOfficeStore from './box-office';
 
 let refreshTimer: NodeJS.Timeout | null;

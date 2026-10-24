@@ -23,7 +23,7 @@
 </template>
 
 <script lang="ts" setup>
-import TicketClass from '~/classes/Ticket';
+import TicketClass from '~/utils/domain/Ticket';
 import Ticket from '@/components/booking/Ticket.vue';
 import {
   PerformanceByIdDocument,

@@ -114,7 +114,7 @@
 import {
   handleTicketScan,
   mutateTicketCheckInState
-} from '~/services/ticketScanService';
+} from '~/utils/services/ticketScanService';
 import type {
   ICheckInState,
   IDetailedBooking,

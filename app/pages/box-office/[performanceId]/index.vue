@@ -63,8 +63,8 @@
 
 <script lang="ts" setup>
 import InjectionKeys from '~/utils/injection-keys';
-import Ticket from '~/classes/Ticket';
-import { handleTicketScan } from '~/services/ticketScanService';
+import Ticket from '~/utils/domain/Ticket';
+import { handleTicketScan } from '~/utils/services/ticketScanService';
 import type {
   ICheckInState,
   IDetailedBooking,

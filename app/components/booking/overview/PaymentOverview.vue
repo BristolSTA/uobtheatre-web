@@ -43,9 +43,9 @@
 import { DateTime } from 'luxon';
 
 import OverviewBox from '../../ui/UiCard.vue';
-import Booking from '~/classes/Booking.ts';
-import BookingStatusEnum from '~/enums/PayableStatusEnum.ts';
-import ProviderNameEnum from '~/enums/TransactionProviderNameEnum.ts';
+import Booking from '~/utils/domain/Booking.ts';
+import BookingStatusEnum from '~/utils/enums/PayableStatusEnum.ts';
+import ProviderNameEnum from '~/utils/enums/TransactionProviderNameEnum.ts';
 import { dateFormat } from '~/utils/datetime.ts';
 
 export default {

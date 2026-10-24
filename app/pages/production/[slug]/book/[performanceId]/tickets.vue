@@ -40,12 +40,12 @@
 <script>
 import lo from 'lodash';
 
-import Booking from '~/classes/Booking';
-import TicketMatrix from '~/classes/TicketsMatrix';
+import Booking from '~/utils/domain/Booking';
+import TicketMatrix from '~/utils/domain/TicketsMatrix';
 import BookingMutation from '@/graphql/mutations/booking/Booking.gql';
 import { getValidationErrors, performMutation } from '~/utils/api';
 
-import BookingStage from '~/classes/BookingStage';
+import BookingStage from '~/utils/domain/BookingStage';
 import TicketsEditor from '@/components/booking/editor/TicketsEditor.vue';
 import { recordEvent, events } from '~/utils/analytics';
 const stageInfo = new BookingStage({

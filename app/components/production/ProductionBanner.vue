@@ -114,7 +114,7 @@
 import lo from 'lodash';
 
 import ProductionFeaturedImage from './ProductionFeaturedImage.vue';
-import IconListItem from '~~/components/ui/UiIconListItem.vue';
+import IconListItem from '@/components/ui/UiIconListItem.vue';
 import { displayStartEnd, humanDuration } from '~/utils/datetime.ts';
 import MiscCostQuery from '@/graphql/queries/MiscCosts.gql';
 

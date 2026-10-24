@@ -34,7 +34,7 @@
 </template>
 
 <script>
-import Booking from '~/classes/Booking';
+import Booking from '~/utils/domain/Booking';
 import BookingPriceOverview from '@/components/booking/overview/BookingPriceOverview.vue';
 import PerformanceOverview from '@/components/booking/overview/PerformanceOverview.vue';
 import TicketsOverview from '@/components/booking/overview/TicketsOverview.vue';
@@ -42,7 +42,7 @@ import AccessibilityOverview from '@/components/booking/overview/AccessibilityOv
 import UserOverview from '@/components/booking/overview/UserOverview.vue';
 import VenueOverview from '@/components/booking/overview/VenueOverview.vue';
 
-import BookingStage from '~/classes/BookingStage';
+import BookingStage from '~/utils/domain/BookingStage';
 const stageInfo = new BookingStage({
   name: 'Overview',
   routeName: 'production-slug-book-performanceId-overview',

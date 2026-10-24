@@ -9,7 +9,7 @@
 </template>
 
 <script setup lang="ts">
-import ProductionStatusEnum from '~/enums/ProductionStatusEnum';
+import ProductionStatusEnum from '~/utils/enums/ProductionStatusEnum';
 import type { ProductionNode } from '~/graphql/codegen/base-types.generated';
 
 const props = defineProps<{

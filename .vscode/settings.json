@@ -6,9 +6,6 @@
     "source.fixAll.prettier": "explicit"
   },
   "editor.defaultFormatter": "esbenp.prettier-vscode",
-  "path-intellisense.mappings": {
-    "@": "${workspaceRoot}"
-  },
   "files.associations": {
     "*.css": "tailwindcss"
   },

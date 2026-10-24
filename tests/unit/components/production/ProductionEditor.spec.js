@@ -11,7 +11,7 @@ import {
   GenericApolloResponse,
   GenericMutationResponse,
   GenericNodeConnection
-} from '~/tests/unit/support/helpers/api';
+} from '#testSupport/helpers/api';
 
 vi.mock('@/utils/alerts', () => ({
   swal: {
@@ -19,7 +19,7 @@ vi.mock('@/utils/alerts', () => ({
   }
 }));
 
-vi.mock('@/services/imageUploadService', () => ({
+vi.mock('@/utils/services/imageUploadService', () => ({
   default: vi.fn().mockResolvedValue({
     global_id: 'image_123'
   })

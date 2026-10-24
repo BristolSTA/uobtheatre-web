@@ -3,13 +3,13 @@ import { expect, describe, vi, it, beforeEach } from 'vitest';
 import MatchMediaMock from 'vitest-matchmedia-mock';
 import { flushPromises } from '@vue/test-utils';
 
-import TextInput from '~~/components/ui/Input/UiInputText.vue';
+import TextInput from '@/components/ui/Input/UiInputText.vue';
 import ChangeEmail from '@/components/user/ChangeEmail.vue';
 import ChangePassword from '@/components/user/ChangePassword.vue';
 import UserDetails from '@/components/user/UserDetails.vue';
 import GenericApolloResponse from '#testSupport/fixtures/support/GenericApolloResponse';
 import GenericMutationResponse from '#testSupport/fixtures/support/GenericMutationResponse';
-import { swalToast } from '~/app/utils/alerts';
+import { swalToast } from '@/utils/alerts';
 
 describe('User Details', () => {
   let userDetailsComponent;

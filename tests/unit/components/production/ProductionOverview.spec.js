@@ -6,7 +6,7 @@ import Performance from '#testSupport/fixtures/Performance.js';
 import GenericNodeConnection from '#testSupport/fixtures/support/GenericNodeConnection.js';
 import ProductionOverview from '@/components/production/ProductionOverview.vue';
 import { NuxtLinkStub } from '#testSupport/stubs';
-import ContentWarningsDisplay from '~/components/production/content-warnings/ContentWarningsDisplay.vue';
+import ContentWarningsDisplay from '@/components/production/content-warnings/ContentWarningsDisplay.vue';
 
 describe('Production Overview', function () {
   let overviewContainer;

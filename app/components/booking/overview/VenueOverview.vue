@@ -47,7 +47,7 @@ import IconListItem from '../../ui/UiIconListItem.vue';
 import OverviewBox from '../../ui/UiCard.vue';
 import AddressFragments from '@/graphql/fragments/AddressFragment.gql';
 
-import LoadingIcon from '~~/components/ui/UiLoadingIcon.vue';
+import LoadingIcon from '@/components/ui/UiLoadingIcon.vue';
 
 export default {
   name: 'VenueOverview',

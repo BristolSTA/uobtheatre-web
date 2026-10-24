@@ -4,9 +4,9 @@ import lo from 'lodash';
 import FullBooking from '#testSupport/fixtures/instances/FullBooking';
 import TicketOptions from '@/components/booking/TicketOptions.vue';
 import SeatGroup from '@/components/booking/SeatGroup.vue';
-import Booking from '~/app/classes/Booking';
-import TicketsMatrix from '~/app/classes/TicketsMatrix';
-import Ticket from '~/app/classes/Ticket';
+import Booking from '@/utils/domain/Booking';
+import TicketsMatrix from '@/utils/domain/TicketsMatrix';
+import Ticket from '@/utils/domain/Ticket';
 
 describe('Ticket Options', () => {
   let component;

@@ -1,7 +1,7 @@
 import { mount, fixTextSpacing } from '#testSupport/helpers';
 import { expect, describe, it, beforeAll } from 'vitest';
 
-import OverviewBox from '~~/components/ui/UiCard.vue';
+import OverviewBox from '@/components/ui/UiCard.vue';
 import PerformanceOverview from '@/components/booking/overview/PerformanceOverview.vue';
 
 import Performance from '#testSupport/fixtures/Performance';

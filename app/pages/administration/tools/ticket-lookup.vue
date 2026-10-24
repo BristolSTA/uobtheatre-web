@@ -52,7 +52,7 @@
 <script lang="ts" setup>
 import { errorToast } from '~/utils/alerts';
 import type { TicketQRCodeData } from '~/types/ticket';
-import { handleTicketScan } from '~/services/ticketScanService';
+import { handleTicketScan } from '~/utils/services/ticketScanService';
 import type {
   IDetailedBooking,
   IDetailedBookingTicket

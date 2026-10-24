@@ -34,8 +34,8 @@
 
 <script>
 import { DateTime } from 'luxon';
-import OverviewBox from '../../ui/UiCard.vue';
-import IconListItem from '~~/components/ui/UiIconListItem.vue';
+import OverviewBox from '@/components/ui/UiCard.vue';
+import IconListItem from '@/components/ui/UiIconListItem.vue';
 
 import { humanDuration, humanDayTime, dateFormat } from '~/utils/datetime.ts';
 

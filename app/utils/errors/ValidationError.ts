@@ -1,4 +1,4 @@
-import Errors from '~/classes/Errors';
+import Errors from '~/utils/domain/Errors';
 
 export default class extends Error {
   errors;

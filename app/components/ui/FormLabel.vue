@@ -18,7 +18,7 @@
 <script>
 import ErrorHelper from './ErrorHelper.vue';
 import RequiredStar from './Form/RequiredStar.vue';
-import Errors from '~/classes/Errors.ts';
+import Errors from '~/utils/domain/Errors.ts';
 export default {
   components: { ErrorHelper, RequiredStar },
   props: {

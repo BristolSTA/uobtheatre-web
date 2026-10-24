@@ -5,9 +5,9 @@ import { mount } from '#testSupport/helpers';
 
 import ForgotPassword from '@/pages/login/forgot/index.vue';
 import ForgotPasswordWithToken from '@/pages/login/forgot/[token]/index.vue';
-import { swal, swalToast } from '~/app/utils/alerts';
-import useAuthStore from '~/app/store/auth';
-import ValidationError from '~/app/errors/ValidationError';
+import { swal, swalToast } from '@/utils/alerts';
+import useAuthStore from '@/store/auth';
+import ValidationError from '@/utils/errors/ValidationError';
 
 describe('Request Password Reset Page', function () {
   beforeEach(async () => {

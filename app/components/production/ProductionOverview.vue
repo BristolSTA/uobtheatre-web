@@ -106,8 +106,8 @@
 <script>
 import ContentWarningsDisplay from './content-warnings/ContentWarningsDisplay.vue';
 import ProductionPosterImage from './ProductionPosterImage.vue';
-import TipTapOutput from '~~/components/ui/UiTipTapOutput.vue';
-import IconListItem from '~~/components/ui/UiIconListItem.vue';
+import TipTapOutput from '@/components/ui/UiTipTapOutput.vue';
+import IconListItem from '@/components/ui/UiIconListItem.vue';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 export default {
   components: {

@@ -10,7 +10,6 @@
       "extensions": [
         "dbaeumer.vscode-eslint",
         "bradlc.vscode-tailwindcss",
-        "christian-kohler.path-intellisense",
         "esbenp.prettier-vscode",
         "apollographql.vscode-apollo",
         "Vue.volar",

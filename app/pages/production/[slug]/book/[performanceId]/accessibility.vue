@@ -26,16 +26,16 @@
 <script>
 import lo from 'lodash';
 
-import Booking from '~/classes/Booking';
-import TicketMatrix from '~/classes/TicketsMatrix';
+import Booking from '~/utils/domain/Booking';
+import TicketMatrix from '~/utils/domain/TicketsMatrix';
 import BookingMutation from '@/graphql/mutations/booking/Booking.gql';
 import { getValidationErrors, performMutation } from '~/utils/api';
 
-import BookingStage from '~/classes/BookingStage';
+import BookingStage from '~/utils/domain/BookingStage';
 import AccessibilityInput from '@/components/booking/AccessibilityInput.vue';
 import VenueAccessibility from '@/components/venue/VenueAccessibility.vue';
 import { recordEvent, events } from '~/utils/analytics';
-import Errors from '~/classes/Errors';
+import Errors from '~/utils/domain/Errors';
 const stageInfo = new BookingStage({
   name: 'Accessibility Information',
   routeName: 'production-slug-book-performanceId-accessibility',

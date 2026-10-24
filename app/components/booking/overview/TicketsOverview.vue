@@ -43,7 +43,7 @@
 import lo from 'lodash';
 
 import OverviewBox from '../../ui/UiCard.vue';
-import Booking from '~/classes/Booking.ts';
+import Booking from '~/utils/domain/Booking.ts';
 
 export default {
   name: 'TicketsOverview',

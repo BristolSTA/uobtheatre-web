@@ -4,12 +4,12 @@ import MatchMediaMock from 'vitest-matchmedia-mock';
 import { mount } from '#testSupport/helpers';
 
 import ChangePassword from '@/components/user/ChangePassword.vue';
-import NonFieldError from '~~/components/ui/UiNonFieldError.vue';
+import NonFieldError from '@/components/ui/UiNonFieldError.vue';
 import GenericApolloResponse from '#testSupport/fixtures/support/GenericApolloResponse';
 import GenericMutationResponse from '#testSupport/fixtures/support/GenericMutationResponse';
 import GenericError from '#testSupport/fixtures/support/GenericError';
 import GenericErrorsResponse from '#testSupport/fixtures/support/GenericErrorsResponse';
-import { swalToast } from '~/app/utils/alerts';
+import { swalToast } from '@/utils/alerts';
 import { flushPromises } from '@vue/test-utils';
 
 describe('Change Password', () => {

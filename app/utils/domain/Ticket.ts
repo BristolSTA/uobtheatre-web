@@ -1,4 +1,4 @@
-import InvalidTicketQRCodeException from '~/exceptions/InvalidTicketQRCodeException';
+import InvalidTicketQRCodeException from '~/utils/errors/InvalidTicketQRCodeException';
 import type { DetailedBookingDetailsFragment } from '~/graphql/codegen/operations.generated';
 import type {
   ConcessionTypeNode,

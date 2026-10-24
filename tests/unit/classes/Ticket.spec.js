@@ -1,15 +1,5 @@
-import {
-  describe,
-  expect,
-  it,
-  beforeEach,
-  describe,
-  expect,
-  it,
-  beforeEach,
-  beforeAll
-} from 'vitest';
-import Ticket from '~/app/classes/Ticket';
+import { describe, expect, it, beforeEach } from 'vitest';
+import Ticket from '@/utils/domain/Ticket';
 describe('Ticket Class', () => {
   /** @member {Ticket} */
   let ticket;

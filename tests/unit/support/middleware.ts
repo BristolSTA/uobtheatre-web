@@ -89,7 +89,7 @@ export function mockAuthStore(overrides?: {
     __esModule: true,
     default: useAuthStoreMock
   }));
-  vi.doMock('~~/store/auth', () => ({
+  vi.doMock('@/store/auth', () => ({
     __esModule: true,
     default: useAuthStoreMock
   }));
@@ -106,7 +106,7 @@ export function mockBoxOfficeStore(overrides?: { lockdownMode?: boolean }) {
   } as any;
 
   const useBoxOfficeStoreMock = vi.fn(() => store);
-  vi.doMock('~~/store/box-office', () => ({
+  vi.doMock('@/store/box-office', () => ({
     __esModule: true,
     default: useBoxOfficeStoreMock
   }));
