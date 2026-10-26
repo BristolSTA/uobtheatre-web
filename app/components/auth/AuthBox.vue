@@ -245,7 +245,7 @@ import ClickableLink from '@/components/ui/ClickableLink.vue';
 
 import UiFormLabel from '@/components/ui/FormLabel.vue';
 
-import useAuthStore from '~/store/auth.ts';
+import useAuthStore from '~/stores/auth.ts';
 import { catchOnly, getValidationErrors } from '~/utils/api.ts';
 import { swalToast, successToast } from '~/utils/alerts.ts';
 import ValidationError from '~/utils/errors/ValidationError.ts';

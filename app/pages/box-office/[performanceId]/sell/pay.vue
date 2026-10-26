@@ -46,7 +46,7 @@
 
 <script lang="ts" setup>
 import { UiInputText } from '#components';
-import useBoxOfficeStore from '~/store/box-office';
+import useBoxOfficeStore from '~/stores/box-office';
 
 const performance = inject(injectionKeys.boxOffice.performance);
 

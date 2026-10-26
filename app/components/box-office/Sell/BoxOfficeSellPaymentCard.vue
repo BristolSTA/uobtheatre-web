@@ -100,7 +100,7 @@
 
 <script lang="ts" setup>
 import Booking from '~/utils/classes/Booking';
-import useBoxOfficeStore from '~/store/box-office';
+import useBoxOfficeStore from '~/stores/box-office';
 import type { IdInput } from '~/types/generic';
 import {
   type PayBookingMutation,

@@ -163,12 +163,11 @@ export default defineNuxtConfig({
     nodeTsConfig: {
       compilerOptions: {
         paths: {
-          '#testSupport': [
-            fileURLToPath(new URL('./test/support', import.meta.url))
-          ],
+          // If you update these, also update vitest.config.mts to match
           '#testSupport/*': [
             fileURLToPath(new URL('./test/support/*', import.meta.url))
-          ]
+          ],
+          '#app/*': [fileURLToPath(new URL('./app/*', import.meta.url))]
         }
       },
       include: ['../*.ts', '../test/support/**/*', '../test/unit/**/*']

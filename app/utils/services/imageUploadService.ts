@@ -1,5 +1,5 @@
 import axios from 'axios';
-import useAuthStore from '~/store/auth';
+import useAuthStore from '~/stores/auth';
 import { silentErrorHandler } from '~/utils/misc';
 
 export default async function (file: File, name: string | undefined) {

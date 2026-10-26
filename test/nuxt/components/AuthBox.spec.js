@@ -3,7 +3,7 @@ import MatchMediaMock from 'vitest-matchmedia-mock';
 import UserAuthBox from '@/components/auth/AuthBox.vue';
 import { mount, setCompositionData } from '#testSupport/helpers';
 import { NuxtLinkStub } from '#testSupport/stubs';
-import useAuthStore from '@/store/auth';
+import useAuthStore from '~/stores/auth';
 import ValidationError from '@/utils/errors/ValidationError';
 import { flushPromises } from '@vue/test-utils';
 import UnverifiedLoginError from '@/utils/errors/auth/UnverifiedLoginError';

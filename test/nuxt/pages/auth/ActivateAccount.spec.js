@@ -5,7 +5,7 @@ import { mount } from '#testSupport/helpers';
 
 import ActivateAccount from '@/pages/login/activate/[token]/index.vue';
 import { swalToast } from '@/utils/alerts';
-import useAuthStore from '@/store/auth';
+import useAuthStore from '~/stores/auth';
 import ValidationError from '@/utils/errors/ValidationError';
 import { flushPromises } from '@vue/test-utils';
 

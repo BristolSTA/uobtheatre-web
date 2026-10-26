@@ -1,42 +1,36 @@
-import { config } from '@vue/test-utils';
-import { NuxtLinkStub } from './stubs';
-import { vi } from 'vitest';
-import path from 'path';
+import { afterAll, afterEach, beforeAll } from 'vitest';
+import { setupServer } from 'msw/node';
+import { graphql } from 'msw/graphql';
 
-// Loads testing environment settings
-require('dotenv').config({ path: path.resolve(process.cwd(), '.env.test') });
+/**
+ * Sets up a MSW server for all tests, and resets handlers between tests.
+ *
+ * To add handlers for a specific test, import { server } from here.
+ * Then use server.use(...handlers) to add handlers for that test.
+ *
+ * e.g.:
+ *  import { server, api } from '#testSupport/setup';
+ *
+ *  server.use([
+ *    api.query('Production', () => {
+ *    return HTTPResponse.json({
+ *      ...
+ *    });
+ *  ]);
+ *
+ * You can use Generics from fixtures/support to easily generate these responses
+ *
+ */
 
-// Stub out the "defineNuxtComponent" composable (this has to be done here to pre-empt any imports)
-vi.stubGlobal('defineNuxtComponent', (opts: any) => opts);
-vi.stubGlobal('definePageMeta', vi.fn());
+export const server = setupServer();
 
-// Stub out "defineAppConfig" for helpers/mount.ts
-vi.stubGlobal('defineAppConfig', (options: any) => options);
+export const api = graphql.link('http://localhost:8000/graphql');
 
-// Globally stub the font awesome icon component
-config.global.stubs = {
-  'font-awesome-icon': true,
-  Head: true,
-  Title: true,
-  Meta: true,
-  LayoutSiteMessageModal: true,
-  UModal: {
-    name: 'UModalStub',
-    props: {
-      open: { type: Boolean, default: false },
-      dismissible: { type: Boolean, default: true },
-      close: { type: Boolean, default: true }
-    },
-    emits: ['update:open', 'after:leave'],
-    template: `
-      <div class="u-modal-stub" v-if="open">
-        <slot name="content" />
-      </div>
-      `
-  }
-};
+// Start server before all tests
+beforeAll(() => server.listen({ onUnhandledFrame: 'error' }));
 
-// Globally register some fake Nuxt components
-config.global.components = {
-  NuxtLink: NuxtLinkStub
-};
+// Close server after all tests
+afterAll(() => server.close());
+
+// Reset handlers after each test for test isolation
+afterEach(() => server.resetHandlers());

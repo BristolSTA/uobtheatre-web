@@ -21,7 +21,7 @@
 import { getValidationErrors } from '~/utils/api';
 import { swalToast } from '~/utils/alerts';
 
-import useAuthStore from '~/store/auth';
+import useAuthStore from '~/stores/auth';
 import type Errors from '~/utils/classes/Errors';
 
 definePageMeta({

@@ -52,7 +52,7 @@ import { getValidationErrors, performMutation } from '~/utils/api';
 import { swalToast } from '~/utils/alerts';
 
 import ErrorsPartial from '~/graphql/partials/ErrorsPartial';
-import useAuthStore from '~/store/auth';
+import useAuthStore from '~/stores/auth';
 
 definePageMeta({
   middleware: ['authed']

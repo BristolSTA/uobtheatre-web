@@ -5,7 +5,7 @@ import { mount } from '#testSupport/helpers';
 import MatchMediaMock from 'vitest-matchmedia-mock';
 
 import Production from '#testSupport/fixtures/Production';
-import Society from '#testSupport//fixtures/Society';
+import Society from '#testSupport/fixtures/Society';
 import ProductionEditPage from '@/pages/administration/productions/[productionSlug]/edit.vue';
 import ProductionEditor from '@/components/production/editor/ProductionEditor.vue';
 import {

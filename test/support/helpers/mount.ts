@@ -5,8 +5,8 @@ import { vi } from 'vitest';
 import type { useApollo as originalUseApollo } from '@nuxtjs/apollo/dist/runtime/composables';
 import { merge } from 'lodash';
 import { createTestingPinia } from '@pinia/testing';
-import publicConfig from '@@/config.public';
 
+import publicConfig from '@@/config.public';
 import appConfig from '@/app.config';
 
 interface ApolloMountingOptions {

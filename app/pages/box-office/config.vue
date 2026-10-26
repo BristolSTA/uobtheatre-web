@@ -29,7 +29,7 @@
 <script setup lang="ts">
 import FormLabel from '@/components/ui/FormLabel.vue';
 import { successToast } from '~/utils/alerts';
-import useBoxOfficeStore from '~/store/box-office';
+import useBoxOfficeStore from '~/stores/box-office';
 
 const boxOfficeStore = useBoxOfficeStore();
 

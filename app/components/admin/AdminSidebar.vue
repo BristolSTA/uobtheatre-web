@@ -23,7 +23,7 @@
 <script>
 import Sidebar from '../ui/Nav/Sidebar.vue';
 import SidebarItem from '../ui/Nav/SidebarItem.vue';
-import useAuthStore from '~/store/auth.ts';
+import useAuthStore from '~/stores/auth.ts';
 
 export default {
   components: { Sidebar, SidebarItem },

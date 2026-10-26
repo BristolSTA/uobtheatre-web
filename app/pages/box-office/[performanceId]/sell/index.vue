@@ -63,7 +63,7 @@ import type Errors from '~/utils/classes/Errors';
 import TicketsMatrix from '~/utils/classes/TicketsMatrix';
 import { useFullPerformanceAndTicketOptionsQuery } from '~/graphql/codegen/operations.generated';
 import { upsertBooking } from '~/utils/services/bookingMutationService';
-import useBoxOfficeStore from '~/store/box-office';
+import useBoxOfficeStore from '~/stores/box-office';
 import debounce from 'lodash/debounce';
 
 const performance = inject(injectionKeys.boxOffice.performance);

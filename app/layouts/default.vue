@@ -17,9 +17,9 @@
 </template>
 
 <script setup lang="ts">
-import useNavStore from '~/store/nav';
+import useNavStore from '~/stores/nav';
 import { silentErrorHandler } from '~/utils/misc';
-import useBoxOfficeStore from '~/store/box-office';
+import useBoxOfficeStore from '~/stores/box-office';
 
 const router = useRouter();
 const navStore = useNavStore();

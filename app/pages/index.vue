@@ -124,7 +124,7 @@ import {
 import { oneLiner, truncate } from '~/utils/lang';
 import { displayStartEnd } from '~/utils/datetime';
 import { DateTime } from 'luxon';
-import useAuthStore from '~/store/auth';
+import useAuthStore from '~/stores/auth';
 const authStore = useAuthStore();
 
 // Set SEO data

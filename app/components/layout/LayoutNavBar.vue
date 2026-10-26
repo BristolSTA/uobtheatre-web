@@ -146,7 +146,7 @@ import SensitiveText from '../ui/SensitiveText.vue';
 import DropdownItem from './DropdownItem.vue';
 import DropdownNavItem from './DropdownNavItem.vue';
 import ClickableLink from '@/components/ui/ClickableLink.vue';
-import useAuthStore from '~/store/auth.ts';
+import useAuthStore from '~/stores/auth.ts';
 
 const userDropdownComponent = ref(null);
 const authStore = useAuthStore();

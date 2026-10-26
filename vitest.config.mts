@@ -1,38 +1,21 @@
 import { defineConfig } from 'vitest/config';
 import { defineVitestProject } from '@nuxt/test-utils/config';
 
-import { resolve } from 'path';
-const r = (p: string) => resolve(__dirname, p);
-
-// Define a set of module aliases to file directories (Mirrors the .nuxt/tsconfig.json's compiler "paths")
-export const alias: Record<string, string> = {
-  '~': r('./app'),
-  '~/': r('./app/'),
-  '~~': r('./app'),
-  '~~/': r('./app/'),
-  '@': r('./app'),
-  '@/': r('./app/'),
-  '@@': r('./app'),
-  '@@/': r('./app/'),
-  '#testSupport': r('./test/support'),
-  '#testSupport/': r('./test/support/'),
-  assets: r('./app/assets'),
-  public: r('./app/public')
-};
-
 export default defineConfig({
   test: {
     projects: [
       {
+        extends: true,
         test: {
-          alias: alias,
           name: 'unit',
           include: ['test/unit/**/*.{test,spec}.{ts,js}'],
-          environment: 'jsdom',
-          typecheck: {
-            // Use the Node tsconfig for type checking and import resolution
-            tsconfig: './.nuxt/tsconfig.node.json'
-          }
+          environment: 'jsdom'
+        },
+        resolve: {
+          // Uses each file's relevant tsconfig to resolve imports
+          // Test files therefore can't try to import Nuxt-specific auto-imports,
+          // but if they reference utils/composables that do use Nuxt's import aliases, those will be resolved correctly
+          tsconfigPaths: true
         }
       },
       await defineVitestProject({
@@ -40,10 +23,12 @@ export default defineConfig({
         test: {
           name: 'nuxt',
           include: ['test/nuxt/**/*.{test,spec}.{ts,js}'],
-          environment: 'nuxt'
+          environment: 'nuxt',
+          setupFiles: 'test/support/setup.ts'
         }
       })
     ],
+    globals: true,
     restoreMocks: true,
     coverage: {
       include: [

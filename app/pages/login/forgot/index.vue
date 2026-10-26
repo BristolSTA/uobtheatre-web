@@ -39,7 +39,7 @@ import { swal } from '~/utils/alerts';
 import { getValidationErrors } from '~/utils/api';
 
 import type Errors from '~/utils/classes/Errors';
-import useAuthStore from '~/store/auth';
+import useAuthStore from '~/stores/auth';
 
 definePageMeta({
   middleware: ['not-authed']

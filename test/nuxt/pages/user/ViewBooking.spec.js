@@ -1,5 +1,5 @@
 import { expect, vi, describe, it, beforeEach } from 'vitest';
-import { mount } from '#testSupport/helpers';
+import { mountSuspended } from '@nuxt/test-utils/runtime';
 import {
   GenericApolloResponse,
   GenericNodeConnection
@@ -14,48 +14,56 @@ import VenueOverview from '@/components/booking/overview/VenueOverview.vue';
 import Ticket from '@/components/booking/Ticket.vue';
 import ViewBooking from '@/pages/user/booking/[reference]/index.vue';
 
+import { server, api } from '#testSupport/setup';
+
+import { createTestingPinia } from '@pinia/testing';
+
 describe('View Booking', () => {
   let viewBookingComponent;
 
+  server.use(
+    api.query('me', () => {
+      return GenericApolloResponse(
+        User({
+          bookings: GenericNodeConnection([FakeBooking()])
+        })
+      );
+    })
+  );
+
   beforeEach(async () => {
-    viewBookingComponent = await mount(ViewBooking, {
-      apollo: {
-        queryResponses: [
-          GenericApolloResponse(
-            'me',
-            User({
-              bookings: GenericNodeConnection([FakeBooking()])
-            })
-          )
+    viewBookingComponent = await mountSuspended(ViewBooking, {
+      global: {
+        plugins: [
+          createTestingPinia({
+            initialState: {
+              auth: {
+                user: {
+                  firstName: 'Alex',
+                  lastName: 'Toof'
+                }
+              }
+            }
+          })
         ]
       },
-      pinia: {
-        initialState: {
-          auth: {
-            user: {
-              firstName: 'Alex',
-              lastName: 'Toof'
-            }
-          }
-        }
-      },
-      routeInfo: {
-        params: {
-          reference: 'ABS1352EBV54'
-        }
-      }
+      route: '/user/booking/ABS1352EBV54'
     });
   });
 
   it('contains correct components', () => {
-    expect(viewBookingComponent.findComponent(PerformanceOverview).exists()).to
-      .be.true;
-    expect(viewBookingComponent.findComponent(VenueOverview).exists()).to.be
-      .true;
-    expect(viewBookingComponent.findComponent(TicketsOverview).exists()).to.be
-      .true;
-    expect(viewBookingComponent.findComponent(PaymentOverview).exists()).to.be
-      .true;
+    expect(
+      viewBookingComponent.findComponent(PerformanceOverview).exists()
+    ).toBeTruthy();
+    expect(
+      viewBookingComponent.findComponent(VenueOverview).exists()
+    ).toBeTruthy();
+    expect(
+      viewBookingComponent.findComponent(TicketsOverview).exists()
+    ).toBeTruthy();
+    expect(
+      viewBookingComponent.findComponent(PaymentOverview).exists()
+    ).toBeTruthy();
   });
 
   it('has working ticket dropdown', async () => {

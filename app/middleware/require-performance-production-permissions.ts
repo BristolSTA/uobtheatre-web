@@ -1,7 +1,7 @@
 // Middleware to check if the user has the required permissions for a performance's production
 // The required permission(s) should be specified as an array the page's metadata as `requiredPermission`
 // If the user does not have the required permission, they will be shown an error message
-import useAuthStore from '~/store/auth';
+import useAuthStore from '~/stores/auth';
 
 export default defineNuxtRouteMiddleware(async (to) => {
   const performanceId = to.params.performanceId;

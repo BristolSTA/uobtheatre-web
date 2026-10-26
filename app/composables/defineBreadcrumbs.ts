@@ -1,4 +1,4 @@
-import useNavStore, { type Breadcrumb } from '~/store/nav';
+import useNavStore, { type Breadcrumb } from '~/stores/nav';
 import { type Ref, type ComputedRef, isRef } from 'vue';
 
 export const defineBreadcrumbs = (

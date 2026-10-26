@@ -6,9 +6,9 @@ import PerformanceFixture from '#testSupport/fixtures/Performance';
 import ConcessionTypeBookingType from '#testSupport/fixtures/ConcessionTypeBookingType';
 import BookingFixture from '#testSupport/fixtures/Booking';
 import ConcessionType from '#testSupport/fixtures/ConcessionType';
-import TicketsMatrix from '~/utils/classes/TicketsMatrix';
-import Ticket from '~/utils/classes/Ticket';
-import Booking from '~/utils/classes/Booking';
+import TicketsMatrix from '#app/utils/classes/TicketsMatrix';
+import Ticket from '#app/utils/classes/Ticket';
+import Booking from '#app/utils/classes/Booking';
 describe('Booking Class', () => {
   /** @member {Booking} */
   let booking;
