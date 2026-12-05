@@ -44,12 +44,12 @@
           v-if="production.digitalProgrammeLink"
           ref="digital-programme-link"
           :href="production.digitalProgrammeLink"
-          class="flex btn btn-green w-full justify-center items-center gap-2 p-2 font-semibold"
+          class="flex btn btn-green w-full justify-center items-center gap-2 p-2 px-4 xs:px-2 font-semibold"
           target="_blank"
           rel="noopener noreferrer"
         >
-          <font-awesome-icon icon="book-open" />
-          View Digital Programme
+          <font-awesome-icon icon="book-open" class="text-sm" />
+          <span class="w-full text-center xs:text-sm">View Digital Programme</span>
           <font-awesome-icon
             icon="arrow-up-right-from-square"
             class="text-sm"
