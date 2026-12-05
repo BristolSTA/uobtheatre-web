@@ -13,7 +13,7 @@ env:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
 
     steps:
       - name: Checkout 🛎
@@ -39,7 +39,7 @@ jobs:
         run: yarn test:unit --coverage
 
   lint:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
 
     steps:
       - name: Checkout 🛎
@@ -68,7 +68,7 @@ jobs:
         run: yarn prettier:check
 
   e2e:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
 
     steps:
       - name: Checkout 🛎
