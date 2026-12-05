@@ -7,6 +7,7 @@ fragment ProductionsDetailsFragment on ProductionNodeConnection {
       start
       end
       isBookable
+      digitalProgrammeLink
       society {
         name
       }

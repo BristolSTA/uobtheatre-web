@@ -11,6 +11,8 @@ import Production from '#testSupport/fixtures/Production';
 import Performance from '#testSupport/fixtures/Performance';
 import PublicityScreenPage from '@/pages/publicity-screen/[venueSlugs]/index.vue';
 import HaveTicketsReadyScreen from '@/components/publicity-screens/HaveTicketsReadyScreen.vue';
+import DigitalProgrammeScreen from '@/components/publicity-screens/DigitalProgrammeScreen.vue';
+import { DateTime } from 'luxon';
 import ProductionFeaturedImage from '@/components/production/ProductionFeaturedImage.vue';
 import { flushPromises } from '@vue/test-utils';
 
@@ -259,6 +261,46 @@ describe('Publicity Screen', function () {
             .findComponent({ ref: 'activeBoxOfficeComponent' })
             .exists()
         ).to.be.false;
+      }
+    );
+
+    it.each([
+      ['https://issuu.com/sta/programme', true],
+      [null, false]
+    ])(
+      'includes the digital programme screen pre-show when a link is set (%s)',
+      async (digitalProgrammeLink, expectProgrammeScreen) => {
+        await makeComponent(
+          [
+            GenericApolloResponse(
+              'venue',
+              Venue({ productions: GenericNodeConnection([]) })
+            ),
+            GenericApolloResponse(
+              'venue',
+              Venue({ productions: GenericNodeConnection([]) })
+            )
+          ],
+          true
+        );
+        const production = { ...prod3, digitalProgrammeLink };
+        const performance = production.performances.edges[0].node;
+        pageComponent.vm.now = DateTime.fromISO('2020-01-01T10:35:00');
+
+        const screens = pageComponent.vm.screensForPerformance(
+          performance,
+          production
+        );
+
+        expect(screens.includes(DigitalProgrammeScreen)).to.eq(
+          expectProgrammeScreen
+        );
+        if (expectProgrammeScreen) {
+          // Shown after the eTicket reminder, before the confectionary advert
+          expect(screens.indexOf(DigitalProgrammeScreen)).to.eq(
+            screens.indexOf(HaveTicketsReadyScreen) + 1
+          );
+        }
       }
     );
   });
