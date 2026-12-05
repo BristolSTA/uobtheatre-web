@@ -29,6 +29,7 @@ query productionBySlug($slug: String!) {
     }
     ageRating
     facebookEvent
+    digitalProgrammeLink
     slug
     start
     end
