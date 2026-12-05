@@ -169,6 +169,20 @@
             <UiInputText v-model="localProduction.facebookEvent" />
           </form-label>
         </div>
+        <form-label :errors="errors" name="digitalProgrammeLink">
+          Digital Programme Link
+          <template #control>
+            <UiInputText
+              v-model="localProduction.digitalProgrammeLink"
+              placeholder="https://"
+            />
+          </template>
+          <template #helper>
+            Optional. A link to your digital programme hosted elsewhere (e.g. a
+            PDF, Canva or Issuu). It will be shown as a button on your
+            production's page.
+          </template>
+        </form-label>
       </div>
     </UiCard>
     <UiCard title="Society">
@@ -418,6 +432,7 @@ const getInputData = async () => {
       ? parseInt(localProduction.value.ageRating, 10)
       : null,
     facebookEvent: localProduction.value.facebookEvent,
+    digitalProgrammeLink: localProduction.value.digitalProgrammeLink || null,
     contactEmail: localProduction.value.contactEmail,
     productionAlert: localProduction.value.productionAlert,
     contentWarnings: (localProduction.value.contentWarnings ?? []).map(
