@@ -49,7 +49,9 @@
           rel="noopener noreferrer"
         >
           <font-awesome-icon icon="book-open" class="text-sm" />
-          <span class="w-full text-center xs:text-sm">View Digital Programme</span>
+          <span class="w-full text-center xs:text-sm"
+            >View Digital Programme</span
+          >
           <font-awesome-icon
             icon="arrow-up-right-from-square"
             class="text-sm"
