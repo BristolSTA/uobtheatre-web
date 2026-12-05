@@ -18,6 +18,7 @@ export default (overrides = {}, includePerformance = false) => {
       slug: 'legally-ginger',
       ageRating: 18,
       facebookEvent: 'https://facebook.com/legally-ginger',
+      digitalProgrammeLink: 'https://example.org/programme.pdf',
       description: 'The description of the show.',
       contactEmail: 'example@email.com',
       start: '2020-11-14T00:00:00.000',
