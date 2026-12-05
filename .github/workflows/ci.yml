@@ -103,7 +103,7 @@ jobs:
         run: API_BASE=http://localhost:9000 yarn codegen
 
       - name: Run End-to-End Tests 🧪
-        uses: cypress-io/github-action@v6
+        uses: cypress-io/github-action@v7
         timeout-minutes: 7
         with:
           start: yarn beforetest:e2e:ci
