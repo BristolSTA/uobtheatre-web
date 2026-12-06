@@ -112,6 +112,7 @@ import {
   type BoxOfficePerformanceBookingQueryVariables
 } from '~/graphql/codegen/operations.generated';
 import type { IdInput, PaginationInfo } from '~/types/generic';
+import { useQuery } from '@vue/apollo-composable';
 
 // Props
 
@@ -213,17 +214,17 @@ async function selectBooking(booking: ISimpleBooking) {
       'No performance was available when running selectBooking'
     );
   loadingBooking.value = true;
-  const { data } = await useAsyncQuery<BoxOfficePerformanceBookingQuery>({
-    query: BoxOfficePerformanceBookingDocument,
-    variables: {
+  const { result } = await useQuery<BoxOfficePerformanceBookingQuery>(
+    BoxOfficePerformanceBookingDocument,
+    {
       performanceId: props.performanceId,
       bookingId: booking.id
     } satisfies BoxOfficePerformanceBookingQueryVariables
-  });
+  );
   loadingBooking.value = false;
 
   inspectedObjects.booking =
-    data.value?.performance?.bookings.edges[0]?.node || undefined;
+    result.value?.performance?.bookings.edges[0]?.node || undefined;
 }
 
 async function mutateTicketCheckInState(

@@ -38,9 +38,8 @@ const useAuthStore = defineStore('auth', {
       this.user = userDetails;
     },
 
-    async getToken(): Promise<string | undefined> {
-      const { getToken } = useApollo();
-      return (await getToken()) as string | undefined;
+    getToken(): string | null {
+      return localStorage.getItem(useRuntimeConfig().public.auth.cookieName);
     },
 
     /**
@@ -109,8 +108,7 @@ const useAuthStore = defineStore('auth', {
     },
 
     async setToken(newToken: string) {
-      const { onLogin } = useApollo();
-      return onLogin(newToken);
+      localStorage.setItem(useRuntimeConfig().public.auth.cookieName, newToken);
     },
 
     /**
@@ -234,8 +232,7 @@ const useAuthStore = defineStore('auth', {
       navigateTo('/');
 
       // Notify apollo
-      const { onLogout } = useApollo();
-      await onLogout();
+      localStorage.removeItem(runtimeConfig.public.auth.cookieName);
 
       // Notify other windows
       if (broadcast)

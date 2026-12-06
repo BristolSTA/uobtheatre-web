@@ -32,7 +32,6 @@ export default defineNuxtConfig({
 
   // Define third party plugins/modules we are using
   modules: [
-    '@nuxtjs/apollo',
     '@pinia/nuxt',
     '@nuxt/ui',
     '@nuxt/scripts',
@@ -119,19 +118,6 @@ export default defineNuxtConfig({
       '@fortawesome/free-brands-svg-icons',
       '@vuepic/vue-datepicker'
     ]
-  },
-
-  // Configure Apollo (GraphQL) module
-  apollo: {
-    authType: 'JWT',
-    tokenStorage: 'localStorage',
-    clients: {
-      default: {
-        tokenName: publicConfig().auth.cookieName,
-        httpEndpoint: publicConfig().api.graphqlEndpointInternal,
-        browserHttpEndpoint: publicConfig().api.graphqlEndpoint
-      }
-    }
   },
 
   // Configure Turnstile
