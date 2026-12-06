@@ -111,7 +111,7 @@
     "prosemirror-schema-list": "^1.5.1",
     "prosemirror-state": "^1.4.4",
     "prosemirror-transform": "^1.12.2",
-    "prosemirror-view": "^1.42.6",
+    "prosemirror-view": "^1.42.7",
     "qrcode.vue": "^3.11.0",
     "sweetalert2": "^11.26.25",
     "uuid": "^14.0.2",
