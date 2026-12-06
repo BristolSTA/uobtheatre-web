@@ -13,7 +13,7 @@ env:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
 
     steps:
       - name: Checkout 🛎
@@ -39,7 +39,7 @@ jobs:
         run: yarn test:unit --coverage
 
   lint:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
 
     steps:
       - name: Checkout 🛎
@@ -68,7 +68,7 @@ jobs:
         run: yarn prettier:check
 
   e2e:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
 
     steps:
       - name: Checkout 🛎
@@ -90,13 +90,6 @@ jobs:
       - name: Install Yarn Dependencies 👨🏻‍💻
         run: yarn install --immutable
 
-      - name: Authenticate with GitHub Container Registry 🔒
-        uses: docker/login-action@v3
-        with:
-          registry: ghcr.io
-          username: ${{ github.repository_owner }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-
       - name: Copy Dev Container Env 📁
         run: cp .devcontainer/.env.example .devcontainer/.env
 
@@ -110,7 +103,7 @@ jobs:
         run: API_BASE=http://localhost:9000 yarn codegen
 
       - name: Run End-to-End Tests 🧪
-        uses: cypress-io/github-action@v6
+        uses: cypress-io/github-action@v7
         timeout-minutes: 7
         with:
           start: yarn beforetest:e2e:ci
