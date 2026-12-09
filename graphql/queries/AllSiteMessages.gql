@@ -10,11 +10,6 @@ query allSiteMessages($afterCursor: String) {
         eventStart
         eventEnd
         eventDuration
-        creator {
-          id
-          firstName
-          lastName
-        }
         type
         dismissalPolicy
         toDisplay
