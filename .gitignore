@@ -30,3 +30,7 @@ graphql/codegen/base-types.generated.ts
 cypress
 
 bin/
+
+# General Local Overrides
+*.local.*
+*.override.*
