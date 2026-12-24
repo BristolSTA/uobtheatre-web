@@ -278,7 +278,6 @@
 <script setup>
 import { ref, computed, watch } from 'vue';
 import { useQuery } from '@vue/apollo-composable';
-import { v4 as uuid } from 'uuid';
 import kebabCase from 'lodash/kebabCase';
 import cloneDeep from 'lodash/cloneDeep';
 import ImageInput from '../../ui/Input/ImageInput.vue';
@@ -412,7 +411,7 @@ const getInputData = async () => {
       const image = await imageUpload(
         imageNode.file,
         key +
-          `_${localProduction.value.id ?? uuid()}.` +
+          `_${localProduction.value.id ?? crypto.randomUUID()}.` +
           imageNode.file.name.split('.').at(-1)
       );
       images[key] = image ? image.global_id : null;

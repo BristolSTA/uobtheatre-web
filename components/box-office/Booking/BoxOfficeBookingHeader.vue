@@ -10,7 +10,7 @@
     <div class="flex justify-between text-sta-gray-lighter font-bold">
       <span>
         {{ tickets.length }}
-        {{ pluralize('Ticket', numberTicketsCollected) }}
+        {{ tickets.length === 1 ? 'Ticket' : 'Tickets' }}
       </span>
       <span>{{ numberTicketsCollected }} Checked In</span>
     </div>
@@ -18,7 +18,6 @@
 </template>
 
 <script lang="ts">
-import pluralize from 'pluralize';
 import type { PropType } from 'vue';
 import type { IBookingHeaderProp } from '~~/types/box-office';
 
@@ -40,7 +39,7 @@ export default defineComponent({
       () => tickets.value.filter((ticket) => ticket.checkedInAt !== null).length
     );
 
-    return { tickets, numberTicketsCollected, pluralize };
+    return { tickets, numberTicketsCollected };
   }
 });
 </script>

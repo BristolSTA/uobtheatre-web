@@ -1,5 +1,4 @@
 import * as Sentry from '@sentry/browser';
-import axios from 'axios';
 
 export const errorHandler = (e) => {
   silentErrorHandler(e);
@@ -7,8 +6,10 @@ export const errorHandler = (e) => {
 };
 
 export const silentErrorHandler = (e, context = {}) => {
-  if (axios.isAxiosError(e)) {
-    context = { extra: e.toJSON(), ...context };
+  // Errors from $fetch. Leave out e.options, as its headers hold the user's token
+  if (e?.name === 'FetchError') {
+    const { request, status, data } = e;
+    context = { extra: { request, status, data }, ...context };
   }
   console.error(e);
   Sentry.captureException(e, context);

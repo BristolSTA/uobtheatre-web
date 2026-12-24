@@ -1,5 +1,4 @@
 import lo from 'lodash';
-import { v4 as uuidv4 } from 'uuid';
 
 import Ticket from './Ticket';
 import type { DetailedBookingDetailsFragment } from '~~/graphql/codegen/operations.generated';
@@ -407,6 +406,6 @@ export default class Booking {
   }
 
   refreshIdempotencyKey() {
-    this.idempotencyKey = uuidv4();
+    this.idempotencyKey = crypto.randomUUID();
   }
 }
