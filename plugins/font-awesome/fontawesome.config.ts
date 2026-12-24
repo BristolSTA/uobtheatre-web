@@ -1,5 +1,7 @@
 import {
   faArrowRight,
+  faArrowUpRightFromSquare,
+  faBookOpen,
   faChevronDown,
   faChevronLeft,
   faChevronCircleLeft,
@@ -70,6 +72,8 @@ import { faFacebook } from '@fortawesome/free-brands-svg-icons';
 export default {
   solid: [
     faArrowRight,
+    faArrowUpRightFromSquare,
+    faBookOpen,
     faArrowsRotate,
     faArrowLeft,
     faCamera,

@@ -40,6 +40,23 @@
             Facebook Event
           </icon-list-item>
         </a>
+        <a
+          v-if="production.digitalProgrammeLink"
+          ref="digital-programme-link"
+          :href="production.digitalProgrammeLink"
+          class="flex btn btn-green w-full justify-center items-center gap-2 p-2 px-4 xs:px-2 font-semibold"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <font-awesome-icon icon="book-open" class="text-sm" />
+          <span class="w-full text-center xs:text-sm"
+            >View Digital Programme</span
+          >
+          <font-awesome-icon
+            icon="arrow-up-right-from-square"
+            class="text-sm"
+          />
+        </a>
         <div v-if="production.contentWarnings.length > 0">
           <h3 class="font-semibold">Content Warnings</h3>
           <p class="text-sm w-fit text-white/75">

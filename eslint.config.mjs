@@ -18,6 +18,7 @@ const compat = new FlatCompat({
 export default [
   {
     ignores: [
+      './.nuxt/**',
       './graphql/codegen/*',
       './coverage/*',
       './tests/unit/test.spec.example.js'

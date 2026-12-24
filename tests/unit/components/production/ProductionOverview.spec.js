@@ -67,6 +67,18 @@ describe('Production Overview', function () {
     expect(link.attributes('href')).to.eq(
       'https://facebook.com/legally-ginger'
     );
+
+    // correct digital programme link, opening externally
+    const programmeLink = overviewContainer.find({
+      ref: 'digital-programme-link'
+    });
+    expect(programmeLink.exists()).to.be.true;
+    expect(programmeLink.attributes('href')).to.eq(
+      'https://example.org/programme.pdf'
+    );
+    expect(programmeLink.attributes('target')).to.eq('_blank');
+    expect(programmeLink.attributes('rel')).to.eq('noopener noreferrer');
+    expect(programmeLink.text()).to.contain('View Digital Programme');
   });
 
   it('shows the correct medium for online and no show warnings', async () => {
@@ -83,7 +95,8 @@ describe('Production Overview', function () {
         contentWarnings: [],
         productionAlert: null,
         ageRating: null,
-        facebookEvent: null
+        facebookEvent: null,
+        digitalProgrammeLink: null
       }
     );
 
@@ -96,6 +109,10 @@ describe('Production Overview', function () {
     // no facebook link
     expect(overviewContainer.find({ ref: 'facebook-link' }).exists()).to.be
       .false;
+
+    // no digital programme link
+    expect(overviewContainer.find({ ref: 'digital-programme-link' }).exists())
+      .to.be.false;
 
     // online only medium
     expect(overviewContainer.text()).to.contain('Medium: Online Only');

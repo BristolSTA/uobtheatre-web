@@ -108,6 +108,7 @@ import SoldOutScreen from '@/components/publicity-screens/SoldOutScreen.vue';
 import WelcomeScreen from '@/components/publicity-screens/WelcomeScreen.vue';
 import PleaseWaitScreen from '@/components/publicity-screens/PleaseWaitScreen.vue';
 import ConfectionaryStoreMarketingScreen from '@/components/publicity-screens/ConfectionaryStoreMarketingScreen.vue';
+import DigitalProgrammeScreen from '@/components/publicity-screens/DigitalProgrammeScreen.vue';
 import ProductionFeaturedImage from '@/components/production/ProductionFeaturedImage.vue';
 definePageMeta({
   layout: 'publicity-screen'
@@ -180,7 +181,8 @@ export default defineNuxtComponent({
       return this.productionsOnNow.length
         ? this.screensForPerformance(
             this.productionsOnNow[this.onNowProductionIndex].performances
-              .edges[0].node
+              .edges[0].node,
+            this.productionsOnNow[this.onNowProductionIndex]
           )[this.onNowScreenIndex]
         : null;
     }
@@ -221,7 +223,8 @@ export default defineNuxtComponent({
         this.onNowScreenIndex + 1 >=
           this.screensForPerformance(
             this.productionsOnNow[this.onNowProductionIndex].performances
-              .edges[0].node
+              .edges[0].node,
+            this.productionsOnNow[this.onNowProductionIndex]
           ).length;
 
       if (!this.productionsOnNow.length || reset) {
@@ -245,16 +248,18 @@ export default defineNuxtComponent({
   },
   methods: {
     displayStartEnd,
-    screensForPerformance(performance) {
+    screensForPerformance(performance, production) {
       const screens = [];
       if (this.now < DateTime.fromISO(performance.doorsOpen)) {
         screens.push(PleaseWaitScreen);
       } else if (this.now < DateTime.fromISO(performance.start)) {
-        screens.push(
-          WelcomeScreen,
-          HaveTicketsReadyScreen,
-          ConfectionaryStoreMarketingScreen
-        );
+        screens.push(WelcomeScreen, HaveTicketsReadyScreen);
+
+        if (production?.digitalProgrammeLink) {
+          screens.push(DigitalProgrammeScreen);
+        }
+
+        screens.push(ConfectionaryStoreMarketingScreen);
 
         if (performance.soldOut) {
           screens.push(SoldOutScreen);

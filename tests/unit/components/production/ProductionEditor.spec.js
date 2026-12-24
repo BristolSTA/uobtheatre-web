@@ -137,6 +137,22 @@ describe('ProductionEditor', function () {
       expect(editorComponent.vm.localProduction.facebookEvent).to.equal(fbLink);
     });
 
+    it('preserves digital programme link', async () => {
+      const programmeLink = 'https://issuu.com/test/programme';
+      await createWithProduction({ digitalProgrammeLink: programmeLink });
+
+      expect(editorComponent.vm.localProduction.digitalProgrammeLink).to.equal(
+        programmeLink
+      );
+    });
+
+    it('sends null when the digital programme link is cleared', async () => {
+      await createWithProduction({ digitalProgrammeLink: '' });
+
+      const inputData = await editorComponent.vm.getInputData();
+      expect(inputData.digitalProgrammeLink).to.be.null;
+    });
+
     it('preserves production alert', async () => {
       const alert = 'This is an important alert';
       await createWithProduction({ productionAlert: alert });
@@ -392,6 +408,7 @@ describe('ProductionEditor', function () {
         contactEmail: 'test@example.com',
         ageRating: 16,
         facebookEvent: 'https://facebook.com/test',
+        digitalProgrammeLink: 'https://issuu.com/test/programme',
         productionAlert: 'Alert text',
         society
       });
@@ -408,6 +425,9 @@ describe('ProductionEditor', function () {
       expect(inputData.contactEmail).to.equal('test@example.com');
       expect(inputData.ageRating).to.equal(16);
       expect(inputData.facebookEvent).to.equal('https://facebook.com/test');
+      expect(inputData.digitalProgrammeLink).to.equal(
+        'https://issuu.com/test/programme'
+      );
       expect(inputData.productionAlert).to.equal('Alert text');
       expect(inputData.society).to.equal('1');
     });

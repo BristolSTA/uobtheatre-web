@@ -37,6 +37,7 @@ query adminProductionEdit($slug: String!) {
     }
     ageRating
     facebookEvent
+    digitalProgrammeLink
     productionAlert
     performances(orderBy: "start") {
       edges {
