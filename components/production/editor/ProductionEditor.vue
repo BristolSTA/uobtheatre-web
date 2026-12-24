@@ -277,7 +277,6 @@
 
 <script setup>
 import { ref, computed, watch } from 'vue';
-import { useRouter } from 'vue-router';
 import { useQuery } from '@vue/apollo-composable';
 import { v4 as uuid } from 'uuid';
 import kebabCase from 'lodash/kebabCase';

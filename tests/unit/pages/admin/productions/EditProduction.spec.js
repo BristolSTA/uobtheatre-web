@@ -23,13 +23,6 @@ vi.mock('@/services/imageUploadService', () => ({
   })
 }));
 
-vi.mock('vue-router', () => ({
-  useRouter: () => ({
-    push: vi.fn(),
-    resolve: ({ path }) => ({ fullPath: path })
-  })
-}));
-
 describe('Production Edit Page', () => {
   let editPageComponent, successToastSpy, loadingSwalSpy, swalCloseSpy;
 
@@ -46,6 +39,7 @@ describe('Production Edit Page', () => {
           productionSlug: mockProduction.slug
         }
       },
+      routerInfo: { resolve: ({ path }) => ({ fullPath: path }) },
       apollo: {
         queryResponses: [
           GenericApolloResponse('production', mockProduction),

@@ -13100,6 +13100,7 @@ __metadata:
     eslint-plugin-vue: "npm:^10.11.1"
     graphql: "npm:^16.13.2"
     graphql-tag: "npm:^2.12.7"
+    h3: "npm:^1.15.11"
     humanize-duration: "npm:^3.35.0"
     js-cookie: "npm:^3.0.5"
     jsdom: "npm:^30.1.1"
@@ -13122,6 +13123,7 @@ __metadata:
     vite-plugin-eslint2: "npm:^5.3.0"
     vitest: "npm:^4.1.11"
     vitest-matchmedia-mock: "npm:^2.0.4"
+    vue: "npm:^3.5.48"
     vue-currency-input: "npm:^3.2.2"
     vue-eslint-parser: "npm:^10.4.1"
     vue-gtag: "npm:3.7.1"
@@ -15351,7 +15353,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"vue@npm:^3.5.46":
+"vue@npm:^3.5.46, vue@npm:^3.5.48":
   version: 3.5.48
   resolution: "vue@npm:3.5.48"
   dependencies:
