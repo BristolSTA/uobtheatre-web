@@ -64,3 +64,7 @@ Playwright advises against testing anything you don't control, but we do this to
 - `yarn test:e2e:square` will run Square tests
   - This will require a `SQUARE_ACCESS_TOKEN`, `SQUARE_LOC_ID` & `SQUARE_APP_ID` (see `.env.example`)
 - `yarn test:e2e:external` will run them both
+
+### Two-Lane CI/CD
+
+When making changes to both the Web & API as part of one feature, use the same branch name on both repositories. This will cause GitHub to run checks against two versions of the API: that of your target (e.g. `develop`) and that of your API changes. PRs will still refuse to merge until their target version passes, but this will give you an indication of it that job will pass once the API PR is merged.

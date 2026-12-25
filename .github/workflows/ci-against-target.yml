@@ -1,0 +1,99 @@
+name: CI with Deployed/Dev API
+
+on:
+  push:
+    branches: [main, develop, dependabot/develop]
+  pull_request:
+
+env:
+  # If this is a push to main or a pull request targeting main, use the main schema, otherwise target dev
+  SCHEMA_VERSION: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && 'main' || github.event_name == 'pull_request' && github.base_ref == 'main' && 'main' || 'dev' }}
+  E2E_API_IMAGE: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && 'ghcr.io/bristolsta/api:latest' || github.event_name == 'pull_request' && github.base_ref == 'main' && 'ghcr.io/bristolsta/api:latest' || 'ghcr.io/bristolsta/api-dev:latest' }}
+
+jobs:
+  lint:
+    runs-on: ubuntu-26.04
+
+    steps:
+      - &checkout
+        name: Checkout 🛎
+        uses: actions/checkout@master
+
+      - &corepack
+        name: Enable Corepack ⚡
+        run: corepack enable
+
+      - &node
+        name: Setup node env 🏗
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          check-latest: true
+          cache: 'yarn'
+
+      - &install
+        name: Install dependencies 👨🏻‍💻
+        run: yarn install --immutable
+
+      - name: Run linter 👀
+        run: yarn lint:js
+
+      - name: Check Prettier ✨
+        run: yarn prettier:check
+
+  test:
+    runs-on: ubuntu-26.04
+
+    steps:
+      - *checkout
+      - *corepack
+      - *node
+      - *install
+
+      - name: Load GraphQL Codegen 🕸
+        run: GQL_SCHEMA=https://raw.githubusercontent.com/BristolSTA/uobtheatre-api/refs/heads/${{ env.SCHEMA_VERSION }}/schema.graphql yarn codegen
+
+      - name: Check types 👀
+        run: yarn lint:tsc
+
+      - name: Run unit tests 🧪
+        if: ${{ !cancelled() }}
+        run: yarn test:unit --coverage
+
+  e2e:
+    runs-on: ubuntu-26.04
+
+    env:
+      SQUARE_ACCESS_TOKEN: ${{ secrets.SQUARE_SANDBOX_ACCESS_TOKEN }}
+      SQUARE_APP_ID: ${{ secrets.SQUARE_SANDBOX_APP_ID }}
+      SQUARE_LOC_ID: ${{ secrets.SQUARE_SANDBOX_LOCATION_ID }}
+      E2E_REQUIRE_SQUARE: true
+
+    steps:
+      - *checkout
+      - *checkout-api
+      - *corepack
+      - *node
+      - *install
+
+      - name: Install browsers 🌍
+        run: yarn playwright install --with-deps chromium webkit
+
+      - name: Start the test stack ⭐
+        run: yarn e2e:up
+
+      - name: Run End-to-End Tests 🧪
+        run: yarn test:e2e:all
+
+      - name: Show the API's logs 📜
+        if: failure()
+        run: docker compose -f tests/e2e/docker-compose.e2e.yml logs api
+
+      - name: Upload the report 📎
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report-${{ github.run_attempt }}
+          path: |
+            playwright-report
+            test-results
