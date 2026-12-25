@@ -26,8 +26,12 @@ coverage
 graphql/codegen/operations.generated.ts
 graphql/codegen/base-types.generated.ts
 
-# Cypress files
-cypress
+# The API, which CI checks out here
+.api
+
+# Playwright files
+playwright-report
+test-results
 
 bin/
 
