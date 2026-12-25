@@ -1,4 +1,4 @@
-name: CI with Deployed/Dev API
+name: CI against Dev/Main
 
 on:
   push:

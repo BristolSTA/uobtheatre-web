@@ -1,4 +1,4 @@
-name: CI with Twinned API Branch
+name: CI against Twinned API Branch
 
 on:
   pull_request:
@@ -23,7 +23,7 @@ jobs:
             echo "No matching API branch found"
           fi
 
-  test:
+  twinned-test:
     needs: establish-if-required
     if: needs.establish-if-required.outputs.api-ref != ''
     runs-on: ubuntu-26.04
@@ -68,7 +68,7 @@ jobs:
         if: ${{ !cancelled() }}
         run: yarn test:unit --coverage
 
-  e2e:
+  twinned-e2e:
     needs: establish-if-required
     if: needs.establish-if-required.outputs.api-ref != ''
     runs-on: ubuntu-26.04
