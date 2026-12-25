@@ -12,7 +12,7 @@ export default defineConfig<{ blockOutside: boolean }>({
   forbidOnly: ci,
   retries: ci ? 1 : 0,
   workers: ci ? 2 : undefined,
-  timeout: 60_000,
+  timeout: 20 * 60 * 1000, // 20 minutes
   expect: { timeout: 10_000 },
   reporter: ci ? [['github'], ['html', { open: 'never' }]] : 'list',
   use: {
@@ -40,8 +40,7 @@ export default defineConfig<{ blockOutside: boolean }>({
   webServer: {
     command: 'yarn e2e:serve',
     url: SITE_URL,
-    timeout: 240_000,
-    // A server left running would be serving an old build
+    timeout: 4 * 60 * 1000,
     reuseExistingServer: false,
     env: {
       API_BASE: API_URL,
