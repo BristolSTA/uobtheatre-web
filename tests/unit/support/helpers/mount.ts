@@ -1,5 +1,4 @@
 import { mount as vtuMount } from '@vue/test-utils';
-import type { Router, _RouteLocationBase } from 'vue-router';
 import { vi } from 'vitest';
 //@ts-ignore TODO: Remove this ignore when @nuxtjs/apollo is updated to support bundler - see Issue #474
 import type { useApollo as originalUseApollo } from '@nuxtjs/apollo/dist/runtime/composables';
@@ -8,6 +7,9 @@ import { createTestingPinia } from '@pinia/testing';
 import publicConfig from '@/config.public';
 
 import appConfig from '@/app.config';
+
+type Router = ReturnType<typeof useRouter>;
+type Route = ReturnType<typeof useRoute>;
 
 interface ApolloMountingOptions {
   mutationResponses?: object[];
@@ -18,7 +20,7 @@ interface ApolloMountingOptions {
 
 interface MountOptions {
   apollo?: ApolloMountingOptions;
-  routeInfo?: Partial<_RouteLocationBase>;
+  routeInfo?: Partial<Route>;
   mockRouter?: boolean;
   routerInfo?: Partial<Router>;
   pinia?: Parameters<typeof createTestingPinia>[0];
@@ -152,7 +154,7 @@ function registerRouterStub(routerInfo?: Partial<Router>) {
 /**
  * Stubs the "useRoute" composable
  */
-function registerRouteStub(routeOpt: Partial<_RouteLocationBase> | undefined) {
+function registerRouteStub(routeOpt: Partial<Route> | undefined) {
   const useRouteMock = () => {
     if (routeOpt) return routeOpt;
 

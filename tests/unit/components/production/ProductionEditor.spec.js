@@ -25,20 +25,6 @@ vi.mock('@/services/imageUploadService', () => ({
   })
 }));
 
-// Mock vue-router to handle router injection
-vi.mock('vue-router', async () => {
-  const actual = await vi.importActual('vue-router');
-  return {
-    ...actual,
-    useRouter: () => ({
-      resolve: (route) => ({ fullPath: `/productions/test-production` }),
-      push: vi.fn(),
-      replace: vi.fn(),
-      back: vi.fn()
-    })
-  };
-});
-
 describe('ProductionEditor', function () {
   let editorComponent;
 
@@ -55,6 +41,7 @@ describe('ProductionEditor', function () {
           productionSlug: mockProduction.slug
         }
       },
+      routerInfo: { resolve: ({ path }) => ({ fullPath: path }) },
       props: {
         production: mockProduction
       },
