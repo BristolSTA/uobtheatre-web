@@ -26,8 +26,7 @@ export async function logIn(page: Page, email: string, password = PASSWORD) {
   await page.getByRole('button', { name: 'Log In', exact: true }).click();
   // Wait for the site's own redirect, so that it can't interrupt the next step
   await expect(page).not.toHaveURL((url) => url.pathname === '/login');
-  // Phone layouts hide the greeting, so check that it exists, not that it shows
-  await expect(page.getByText('Hi, ')).toBeAttached();
+  await expect(page.getByText('Hi, ')).toBeVisible();
 }
 
 export const test = base.extend<{

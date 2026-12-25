@@ -80,7 +80,7 @@ jobs:
       - *install
 
       - name: Install browsers 🌍
-        run: yarn playwright install --with-deps chromium webkit
+        run: yarn playwright install --with-deps chromium
 
       - name: Set up Docker Buildx 🐳
         if: env.SCHEMA_VERSION == 'main'

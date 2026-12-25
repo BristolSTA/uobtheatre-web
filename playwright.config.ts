@@ -11,8 +11,8 @@ export default defineConfig<{ blockOutside: boolean }>({
   fullyParallel: true,
   forbidOnly: ci,
   retries: ci ? 1 : 0,
-  workers: ci ? 2 : undefined,
-  timeout: 20 * 60 * 1000, // 20 minutes
+  workers: 2, // More can overload the test API
+  timeout: 60 * 1000, // Per test
   expect: { timeout: 10_000 },
   reporter: ci ? [['github'], ['html', { open: 'never' }]] : 'list',
   use: {

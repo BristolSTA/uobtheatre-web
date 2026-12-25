@@ -7,7 +7,6 @@ export const users = {
   admin: 'admin@email.com',
   login: 'liam.owen@example.com',
   booker: 'sophia.martins@example.com',
-  iphoneBooker: 'lucas.nguyen@example.com',
   resumer: 'emily.thompson@example.com',
   lastSeatWinner: 'ethan.singh@example.com',
   lastSeatLoser: 'aria.lopez@example.com',

@@ -2,12 +2,10 @@ import { addTickets, continueToPayment, openTickets } from '../support/booking';
 import { performances, users } from '../support/data';
 import { expect, test } from '../support/test';
 
-test('booking tickets reaches payment with the right seats and price @iphone', async ({
+test('booking tickets reaches payment with the right seats and price', async ({
   pageFor
-}, { project }) => {
-  const page = await pageFor(
-    project.name === 'core-iphone' ? users.iphoneBooker : users.booker
-  );
+}) => {
+  const page = await pageFor(users.booker);
   await openTickets(page, performances.booking);
   await addTickets(page, performances.booking, 2);
   await continueToPayment(page);

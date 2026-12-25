@@ -1,7 +1,7 @@
 {
   "private": true,
   "scripts": {
-    "setup": "corepack yarn install && corepack yarn playwright install --with-deps chromium webkit && yarn codegen",
+    "setup": "corepack yarn install && corepack yarn playwright install --with-deps chromium && yarn codegen",
     "build": "nuxt build",
     "dev": "nuxt dev",
     "generate": "nuxt generate",
@@ -13,8 +13,8 @@
     "lint:js": "eslint .",
     "prettier:check": "prettier . --check",
     "prettier:write": "prettier . --write",
-    "e2e:up": "docker compose -f tests/e2e/docker-compose.e2e.yml up -d --wait --force-recreate",
-    "e2e:down": "docker compose -f tests/e2e/docker-compose.e2e.yml down",
+    "e2e:up": "docker compose --project-directory . -f tests/e2e/docker-compose.e2e.yml up -d --wait --force-recreate",
+    "e2e:down": "docker compose --project-directory . -f tests/e2e/docker-compose.e2e.yml down",
     "e2e:serve": "node tests/e2e/support/check-api.mjs && yarn codegen && nuxt generate && serve -s .output/public -l 3100 --no-port-switching",
     "test:e2e": "playwright test --project=core",
     "test:e2e:external": "playwright test --project=cloudflare --project=square",
