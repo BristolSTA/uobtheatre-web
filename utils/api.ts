@@ -105,9 +105,11 @@ export const doMutation = async <
 export const waitForQuery = <TQuery, TVars extends OperationVariables>(
   useQueryReturn: UseQueryReturn<TQuery, TVars>
 ): Promise<ApolloQueryResult<TQuery>> => {
-  const { onResult } = useQueryReturn;
-  return new Promise((resolve) => {
+  const { onResult, onError } = useQueryReturn;
+  return new Promise((resolve, reject) => {
+    onError(reject);
     onResult((result) => {
+      if (result.loading) return;
       resolve(result);
     });
   });
