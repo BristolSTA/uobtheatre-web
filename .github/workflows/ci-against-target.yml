@@ -4,11 +4,13 @@ on:
   push:
     branches: [main, develop, dependabot/develop]
   pull_request:
+    branches: [main, develop, dependabot/develop]
 
 env:
   # If this is a push to main or a pull request targeting main, use the main schema, otherwise target dev
   SCHEMA_VERSION: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && 'main' || github.event_name == 'pull_request' && github.base_ref == 'main' && 'main' || 'dev' }}
-  E2E_API_IMAGE: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && 'ghcr.io/bristolsta/api:latest' || github.event_name == 'pull_request' && github.base_ref == 'main' && 'ghcr.io/bristolsta/api:latest' || 'ghcr.io/bristolsta/api-dev:latest' }}
+  # There is no prebuilt development image of main, so the e2e job builds one
+  E2E_API_IMAGE: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && 'uobtheatre-api:e2e' || github.event_name == 'pull_request' && github.base_ref == 'main' && 'uobtheatre-api:e2e' || 'ghcr.io/bristolsta/api-dev:latest' }}
 
 jobs:
   lint:
@@ -62,22 +64,38 @@ jobs:
 
   e2e:
     runs-on: ubuntu-26.04
+    timeout-minutes: 20
 
     env:
       SQUARE_ACCESS_TOKEN: ${{ secrets.SQUARE_SANDBOX_ACCESS_TOKEN }}
       SQUARE_APP_ID: ${{ secrets.SQUARE_SANDBOX_APP_ID }}
       SQUARE_LOC_ID: ${{ secrets.SQUARE_SANDBOX_LOCATION_ID }}
-      E2E_REQUIRE_SQUARE: true
+      # Forks and Dependabot can't read the secrets, so they skip the card tests
+      E2E_REQUIRE_SQUARE: ${{ github.actor != 'dependabot[bot]' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) }}
 
     steps:
       - *checkout
-      - *checkout-api
       - *corepack
       - *node
       - *install
 
       - name: Install browsers 🌍
         run: yarn playwright install --with-deps chromium webkit
+
+      - name: Set up Docker Buildx 🐳
+        if: env.SCHEMA_VERSION == 'main'
+        uses: docker/setup-buildx-action@v4
+
+      - name: Build the main API 🏗
+        if: env.SCHEMA_VERSION == 'main'
+        uses: docker/build-push-action@v7
+        with:
+          context: https://github.com/BristolSTA/uobtheatre-api.git#main
+          file: compose/local/django/Dockerfile
+          tags: ${{ env.E2E_API_IMAGE }}
+          load: true
+          cache-from: type=gha,scope=api-main
+          cache-to: type=gha,scope=api-main,mode=max
 
       - name: Start the test stack ⭐
         run: yarn e2e:up
