@@ -4543,6 +4543,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@tiptap/core@npm:3.35.3":
+  version: 3.35.3
+  resolution: "@tiptap/core@npm:3.35.3"
+  peerDependencies:
+    "@tiptap/pm": 3.35.3
+  checksum: 10c0/b487156eaedeee6eb915cdf5554d5b4ef98ce53c6c4bef143f207522b2da830c4980eefdcab5628b5429bfcb7e642ff180dd88d555c9c99846510a99dc3e4e6c
+  languageName: node
+  linkType: hard
+
 "@tiptap/extension-blockquote@npm:3.31.3":
   version: 3.31.3
   resolution: "@tiptap/extension-blockquote@npm:3.31.3"
@@ -4553,12 +4562,43 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@tiptap/extension-blockquote@npm:3.35.3":
+  version: 3.35.3
+  resolution: "@tiptap/extension-blockquote@npm:3.35.3"
+  peerDependencies:
+    "@tiptap/core": 3.35.3
+    "@tiptap/pm": 3.35.3
+  checksum: 10c0/df75d1e9e90e52201dc481296798c4303e365b93ad28784c49e80073a78f8a038c7836284091a99808057400ab1b3932bd6004b975df680adf94b24540ec99e4
+  languageName: node
+  linkType: hard
+
 "@tiptap/extension-bold@npm:3.31.3":
   version: 3.31.3
   resolution: "@tiptap/extension-bold@npm:3.31.3"
   peerDependencies:
     "@tiptap/core": 3.31.3
   checksum: 10c0/4302a94f9d8cfa1090a6ba1a0f75ab748abab9b568d122e94d8bf86fe998089d643c875c058750e017115862747537f0ef0111f7fad4fa0b6ced64da2f97b5ec
+  languageName: node
+  linkType: hard
+
+"@tiptap/extension-bold@npm:3.35.3":
+  version: 3.35.3
+  resolution: "@tiptap/extension-bold@npm:3.35.3"
+  peerDependencies:
+    "@tiptap/core": 3.35.3
+  checksum: 10c0/ef0c236c263fe8ab9cc7c559bf19fa72b9dcdfe35ee3ef17c7dbf93b3988802d6fd99aa8a5605b5602a0eec42004ee16557dad19c37d8e63cd0e12809b21105c
+  languageName: node
+  linkType: hard
+
+"@tiptap/extension-bubble-menu@npm:3.35.3":
+  version: 3.35.3
+  resolution: "@tiptap/extension-bubble-menu@npm:3.35.3"
+  dependencies:
+    "@floating-ui/dom": "npm:^1.0.0"
+  peerDependencies:
+    "@tiptap/core": 3.35.3
+    "@tiptap/pm": 3.35.3
+  checksum: 10c0/b610623413b8c6080d1fb6454c4c0d3014885fcf9cf523e6524a32063d091d4c6b5ef1918ebe51aa374eea23de28d80824aaaeceba55ff3eda26f6a99094d947
   languageName: node
   linkType: hard
 
@@ -4583,6 +4623,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@tiptap/extension-bullet-list@npm:3.35.3":
+  version: 3.35.3
+  resolution: "@tiptap/extension-bullet-list@npm:3.35.3"
+  peerDependencies:
+    "@tiptap/extension-list": 3.35.3
+  checksum: 10c0/52909cb5f4735dd215cbf177ca6dc85a2d59f70c241e8a2a7d2c3a3181489c9f75bc0d94d73ca7bb7ce9435c7e4a929e6086345cffa22b538dfbcc27394415e1
+  languageName: node
+  linkType: hard
+
 "@tiptap/extension-code-block@npm:3.31.3":
   version: 3.31.3
   resolution: "@tiptap/extension-code-block@npm:3.31.3"
@@ -4593,12 +4642,31 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@tiptap/extension-code-block@npm:3.35.3":
+  version: 3.35.3
+  resolution: "@tiptap/extension-code-block@npm:3.35.3"
+  peerDependencies:
+    "@tiptap/core": 3.35.3
+    "@tiptap/pm": 3.35.3
+  checksum: 10c0/ed8511d3938a9d2607bf2bc8f801f963722147f53b5403a03399944e501af74b51b7ad3a067872a8f260f7f89e3d35c910baffd42977224bacb781eed1afe3f4
+  languageName: node
+  linkType: hard
+
 "@tiptap/extension-code@npm:3.31.3, @tiptap/extension-code@npm:^3.31.3":
   version: 3.31.3
   resolution: "@tiptap/extension-code@npm:3.31.3"
   peerDependencies:
     "@tiptap/core": 3.31.3
   checksum: 10c0/c5d1b543f53df8d2119b09421cb3c9353e6e5844447af2f452e64b1a4fe94dd65857d7717cd1807cde89a55d5eceb5e797163ab83a547cccf0745f87459c2a3b
+  languageName: node
+  linkType: hard
+
+"@tiptap/extension-code@npm:3.35.3":
+  version: 3.35.3
+  resolution: "@tiptap/extension-code@npm:3.35.3"
+  peerDependencies:
+    "@tiptap/core": 3.35.3
+  checksum: 10c0/b82c644e050b4366834a3729a4c6f78c8dbdb25390309db944af28a74352371cbfb2d06518e5e64862da457028fa7c519fcc76a16b7c85588b7d6ce3cabe8c88
   languageName: node
   linkType: hard
 
@@ -4620,6 +4688,15 @@ __metadata:
   peerDependencies:
     "@tiptap/core": 3.31.3
   checksum: 10c0/45da6511d820db09bd3bf33531b68ddf283242f770e6f09ce893fa0c7caff930c1cb00a8e1467a64960a509a8e3e6d32c903611dd59538a90b8ee9b8b458bb36
+  languageName: node
+  linkType: hard
+
+"@tiptap/extension-document@npm:3.35.3":
+  version: 3.35.3
+  resolution: "@tiptap/extension-document@npm:3.35.3"
+  peerDependencies:
+    "@tiptap/core": 3.35.3
+  checksum: 10c0/7dc741f234fbcb709db9604ed8a62531239cd4f9b73547de0914b83e5d2a4b2843c380524c64725964be915e36f5b53355728f31886464a12b9fcfe8f681c7e7
   languageName: node
   linkType: hard
 
@@ -4659,6 +4736,26 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@tiptap/extension-dropcursor@npm:3.35.3":
+  version: 3.35.3
+  resolution: "@tiptap/extension-dropcursor@npm:3.35.3"
+  peerDependencies:
+    "@tiptap/extensions": 3.35.3
+  checksum: 10c0/5dd90476b5de7d3d2138f91f9ef96abdb7cdea034e9c9e3d543b2069d75ec9c62986612c4360261b5fe0a1f76f977c6275f8a4ffdd45be35a4eb8a85de8f5d4a
+  languageName: node
+  linkType: hard
+
+"@tiptap/extension-floating-menu@npm:3.35.3":
+  version: 3.35.3
+  resolution: "@tiptap/extension-floating-menu@npm:3.35.3"
+  peerDependencies:
+    "@floating-ui/dom": ^1.0.0
+    "@tiptap/core": 3.35.3
+    "@tiptap/pm": 3.35.3
+  checksum: 10c0/860a087bb733cf3543e160fb09b58aba503f18a0a80b58dd6345b537ef5ea6a725daff745c1509568648aba33e70dd4b3577354010dbe74f82db36fab8f2cef1
+  languageName: node
+  linkType: hard
+
 "@tiptap/extension-floating-menu@npm:^3.31.3":
   version: 3.31.3
   resolution: "@tiptap/extension-floating-menu@npm:3.31.3"
@@ -4679,12 +4776,30 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@tiptap/extension-gapcursor@npm:3.35.3":
+  version: 3.35.3
+  resolution: "@tiptap/extension-gapcursor@npm:3.35.3"
+  peerDependencies:
+    "@tiptap/extensions": 3.35.3
+  checksum: 10c0/af274d21845c4eedd5a1b6eca2d5b629bb57019ca39784840ff70c7b9aa3e0ada43f97e56fcc2d2c2ffa209b60191abdfbf75de75e3aa868108108d74d0acbd1
+  languageName: node
+  linkType: hard
+
 "@tiptap/extension-hard-break@npm:3.31.3":
   version: 3.31.3
   resolution: "@tiptap/extension-hard-break@npm:3.31.3"
   peerDependencies:
     "@tiptap/core": 3.31.3
   checksum: 10c0/613c71c40d19f14f595cbce414ecd9913ae7d94785671c3a0175d02bc40118f7f2be040805faeecea9795ddf85be6ef8522eed5986e3bba611db26920a93ba7a
+  languageName: node
+  linkType: hard
+
+"@tiptap/extension-hard-break@npm:3.35.3":
+  version: 3.35.3
+  resolution: "@tiptap/extension-hard-break@npm:3.35.3"
+  peerDependencies:
+    "@tiptap/core": 3.35.3
+  checksum: 10c0/aad10a006a1bccb84da3170cb5520daddfd4ffd8caff95dab1a2223eff2c61f91eed1aebb076503a79669438196a577e08cb7ec56080f86bddffcfda7fada94d
   languageName: node
   linkType: hard
 
@@ -4697,6 +4812,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@tiptap/extension-heading@npm:3.35.3":
+  version: 3.35.3
+  resolution: "@tiptap/extension-heading@npm:3.35.3"
+  peerDependencies:
+    "@tiptap/core": 3.35.3
+  checksum: 10c0/f3954a2c47b81e84c51902a01b45a0478c3e3e5dcf6821c105604240eba2e6f4ee4dd2bfdb360acd795ddf6bc50e9f9fbe541049b2d553e39fab3626213b700d
+  languageName: node
+  linkType: hard
+
 "@tiptap/extension-horizontal-rule@npm:3.31.3, @tiptap/extension-horizontal-rule@npm:^3.31.3":
   version: 3.31.3
   resolution: "@tiptap/extension-horizontal-rule@npm:3.31.3"
@@ -4704,6 +4828,16 @@ __metadata:
     "@tiptap/core": 3.31.3
     "@tiptap/pm": 3.31.3
   checksum: 10c0/148c98bb39b3f909167505821d78fd0ff6f2b32bbd881e52d06507e3024b8e47c254db24c821a3e9cd2fdcfb1e8579118cac013948718c4ba8b1dd5ca45054af
+  languageName: node
+  linkType: hard
+
+"@tiptap/extension-horizontal-rule@npm:3.35.3":
+  version: 3.35.3
+  resolution: "@tiptap/extension-horizontal-rule@npm:3.35.3"
+  peerDependencies:
+    "@tiptap/core": 3.35.3
+    "@tiptap/pm": 3.35.3
+  checksum: 10c0/d01e5a5d216b3c5db5339ed564f501e1fe75a2152d49ea4339a7993a9a72a3a1116a21eba00edcab45592fac9b436df27b2e4da26a09528520c3fb3bf21f6f8e
   languageName: node
   linkType: hard
 
@@ -4725,6 +4859,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@tiptap/extension-italic@npm:3.35.3":
+  version: 3.35.3
+  resolution: "@tiptap/extension-italic@npm:3.35.3"
+  peerDependencies:
+    "@tiptap/core": 3.35.3
+  checksum: 10c0/a31e4faad2b0b2477dbe44ec9964cc327b53e8ff142163eba0284675e3440425d1967aa7db50e1537488589fbb56aed07f14c6f1e04b72fbda1075706e81bc9a
+  languageName: node
+  linkType: hard
+
 "@tiptap/extension-link@npm:3.31.3":
   version: 3.31.3
   resolution: "@tiptap/extension-link@npm:3.31.3"
@@ -4737,12 +4880,33 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@tiptap/extension-link@npm:3.35.3":
+  version: 3.35.3
+  resolution: "@tiptap/extension-link@npm:3.35.3"
+  dependencies:
+    linkifyjs: "npm:^4.3.3"
+  peerDependencies:
+    "@tiptap/core": 3.35.3
+    "@tiptap/pm": 3.35.3
+  checksum: 10c0/cf43ab800f68b559ad21f85be349f5d972ce5c7a73f0716e1c36108a7929104eaf43ecfbce6896c1d5baae33aebc98cf9a8a6b6cece9357c667ea5fca5a45ba8
+  languageName: node
+  linkType: hard
+
 "@tiptap/extension-list-item@npm:3.31.3":
   version: 3.31.3
   resolution: "@tiptap/extension-list-item@npm:3.31.3"
   peerDependencies:
     "@tiptap/extension-list": 3.31.3
   checksum: 10c0/8334ef3e5a239691e408db0919d9a664291482878988e740250e22696c254bbaa28af61233046292efaf19d400027f0f6ed57f6ac2c5b7f2ecd0729b7e7f8947
+  languageName: node
+  linkType: hard
+
+"@tiptap/extension-list-item@npm:3.35.3":
+  version: 3.35.3
+  resolution: "@tiptap/extension-list-item@npm:3.35.3"
+  peerDependencies:
+    "@tiptap/extension-list": 3.35.3
+  checksum: 10c0/9184acde245f9bb9ee5b731b021c4ebd728805b796c8f8edfe52a23dd37678416845302b9309ada7dcf8b3b3e58933a4136503896eaee93ddbb77be3ef3ceb30
   languageName: node
   linkType: hard
 
@@ -4755,6 +4919,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@tiptap/extension-list-keymap@npm:3.35.3":
+  version: 3.35.3
+  resolution: "@tiptap/extension-list-keymap@npm:3.35.3"
+  peerDependencies:
+    "@tiptap/extension-list": 3.35.3
+  checksum: 10c0/cd4e99151cf7626dff31044781c8ea8a690935008891ab9ff254167ea9a9d09c6673c4ab0ec578c1354f5c6a53c2757cbccb6d767e4423964835d1720e9a0769
+  languageName: node
+  linkType: hard
+
 "@tiptap/extension-list@npm:3.31.3":
   version: 3.31.3
   resolution: "@tiptap/extension-list@npm:3.31.3"
@@ -4762,6 +4935,16 @@ __metadata:
     "@tiptap/core": 3.31.3
     "@tiptap/pm": 3.31.3
   checksum: 10c0/26a4cea32f8450eb1cb571bf2e51165bda45e93c2f770fa680016f71147c06388c851acf6948bc92291e10b1f5cb6f8a394e23ceb3c22a215ba73a38bd7459b5
+  languageName: node
+  linkType: hard
+
+"@tiptap/extension-list@npm:3.35.3":
+  version: 3.35.3
+  resolution: "@tiptap/extension-list@npm:3.35.3"
+  peerDependencies:
+    "@tiptap/core": 3.35.3
+    "@tiptap/pm": 3.35.3
+  checksum: 10c0/00d0efb0bfe326ce140c82d8bda6bd5404fbf8da7865f94ca2e94871dd700c2bbfa6219adc38a83219f5331f64a9b69b03eeea9ff8f62706912f82da9416e43b
   languageName: node
   linkType: hard
 
@@ -4795,12 +4978,30 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@tiptap/extension-ordered-list@npm:3.35.3":
+  version: 3.35.3
+  resolution: "@tiptap/extension-ordered-list@npm:3.35.3"
+  peerDependencies:
+    "@tiptap/extension-list": 3.35.3
+  checksum: 10c0/4cdc30e1497d392126e2c09228012fb1f2706cef78c7db91430bfdf0ae1e431fb52483b3611c28268877d8481a4d82089e217deb711bd9d0ea26b1cf300bbd37
+  languageName: node
+  linkType: hard
+
 "@tiptap/extension-paragraph@npm:3.31.3":
   version: 3.31.3
   resolution: "@tiptap/extension-paragraph@npm:3.31.3"
   peerDependencies:
     "@tiptap/core": 3.31.3
   checksum: 10c0/57ee1f635dfb5bd99a2b733522e07c241769ea157fdc4ccb3f69e197fe6af278c0cf6c5eb5cd385a895ff1b8479125cc382da93a1b646bfb74fec456d56dd95a
+  languageName: node
+  linkType: hard
+
+"@tiptap/extension-paragraph@npm:3.35.3":
+  version: 3.35.3
+  resolution: "@tiptap/extension-paragraph@npm:3.35.3"
+  peerDependencies:
+    "@tiptap/core": 3.35.3
+  checksum: 10c0/74e04dd097a0308127b53ef1c27b5cafe1813ff6073d18d6df1c40d0a70213a90b7cfed403c65240ed0c76da3eadb98540dc86a8a21bb55257d32d2aea06756c
   languageName: node
   linkType: hard
 
@@ -4822,12 +5023,30 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@tiptap/extension-strike@npm:3.35.3":
+  version: 3.35.3
+  resolution: "@tiptap/extension-strike@npm:3.35.3"
+  peerDependencies:
+    "@tiptap/core": 3.35.3
+  checksum: 10c0/50bbb6810b6a6529eab8592381dd3ad2e3a58ae7025b20854f839d42fc5c15e12abef48ac8bdca83bd7b6c4c35995e86f0e8feb4b47d07f9748869d3a7d9903f
+  languageName: node
+  linkType: hard
+
 "@tiptap/extension-text@npm:3.31.3":
   version: 3.31.3
   resolution: "@tiptap/extension-text@npm:3.31.3"
   peerDependencies:
     "@tiptap/core": 3.31.3
   checksum: 10c0/09812f25b90b93eab0db579a3a58135ed449b9f99dde260da6fb8d6bbf1a3276ca03338e11b71a4f0b4e0b486961cbf94b05ee90ab0af88066632fbf3cc6ec40
+  languageName: node
+  linkType: hard
+
+"@tiptap/extension-text@npm:3.35.3":
+  version: 3.35.3
+  resolution: "@tiptap/extension-text@npm:3.35.3"
+  peerDependencies:
+    "@tiptap/core": 3.35.3
+  checksum: 10c0/fbf1aca16da745f009c4baaab971fe934d7e32b31408c75c33c4707295022ec382303855d0452d447857b06d08e2d83b94b3884847ef99fca990499aadeaf668
   languageName: node
   linkType: hard
 
@@ -4840,6 +5059,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@tiptap/extension-underline@npm:3.35.3":
+  version: 3.35.3
+  resolution: "@tiptap/extension-underline@npm:3.35.3"
+  peerDependencies:
+    "@tiptap/core": 3.35.3
+  checksum: 10c0/80450e840000c22f1898f19f656075266a95b650959d8790175a14362bf0cfd2620e3b659aa669b8d5a8d3f9052fb9946e78ad8f801d75cb9a67f5c6ed64e62b
+  languageName: node
+  linkType: hard
+
 "@tiptap/extensions@npm:3.31.3":
   version: 3.31.3
   resolution: "@tiptap/extensions@npm:3.31.3"
@@ -4847,6 +5075,16 @@ __metadata:
     "@tiptap/core": 3.31.3
     "@tiptap/pm": 3.31.3
   checksum: 10c0/643e03ec936d67a74d746c0783677925101082b3ea3ad38d56cc04fe86d3a425b3c824dd6e93945fdb329f89a92bacbdcdb72f7d8e1b7800794350583af50096
+  languageName: node
+  linkType: hard
+
+"@tiptap/extensions@npm:3.35.3":
+  version: 3.35.3
+  resolution: "@tiptap/extensions@npm:3.35.3"
+  peerDependencies:
+    "@tiptap/core": 3.35.3
+    "@tiptap/pm": 3.35.3
+  checksum: 10c0/8172596c04e85b48806e7b61f6f8d1b9eeee52a60eaea624c0dbe9c811c17f274ae26938a4ff8ed44c94e84c092a77dfaebf13f84d62438937a9461d99a544d7
   languageName: node
   linkType: hard
 
@@ -4883,6 +5121,27 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@tiptap/pm@npm:3.35.3, @tiptap/pm@npm:^3.35.3":
+  version: 3.35.3
+  resolution: "@tiptap/pm@npm:3.35.3"
+  dependencies:
+    prosemirror-changeset: "npm:^2.4.4"
+    prosemirror-commands: "npm:^1.7.2"
+    prosemirror-dropcursor: "npm:^1.8.4"
+    prosemirror-gapcursor: "npm:^1.4.1"
+    prosemirror-history: "npm:^1.5.1"
+    prosemirror-inputrules: "npm:^1.5.1"
+    prosemirror-keymap: "npm:^1.2.3"
+    prosemirror-model: "npm:^1.25.12"
+    prosemirror-schema-list: "npm:^1.5.1"
+    prosemirror-state: "npm:^1.4.4"
+    prosemirror-tables: "npm:^1.8.5"
+    prosemirror-transform: "npm:^1.12.2"
+    prosemirror-view: "npm:^1.42.6"
+  checksum: 10c0/957d123260f4b7fcb8c489638d65e9f809d3042cb76f3644bfbd62d77fdc2e19b4db3138282353bd02efcd943c33d4fb85e5cdef2787b806b8d9a851312a71de
+  languageName: node
+  linkType: hard
+
 "@tiptap/starter-kit@npm:^3.31.3":
   version: 3.31.3
   resolution: "@tiptap/starter-kit@npm:3.31.3"
@@ -4915,6 +5174,38 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@tiptap/starter-kit@npm:^3.35.3":
+  version: 3.35.3
+  resolution: "@tiptap/starter-kit@npm:3.35.3"
+  dependencies:
+    "@tiptap/core": "npm:3.35.3"
+    "@tiptap/extension-blockquote": "npm:3.35.3"
+    "@tiptap/extension-bold": "npm:3.35.3"
+    "@tiptap/extension-bullet-list": "npm:3.35.3"
+    "@tiptap/extension-code": "npm:3.35.3"
+    "@tiptap/extension-code-block": "npm:3.35.3"
+    "@tiptap/extension-document": "npm:3.35.3"
+    "@tiptap/extension-dropcursor": "npm:3.35.3"
+    "@tiptap/extension-gapcursor": "npm:3.35.3"
+    "@tiptap/extension-hard-break": "npm:3.35.3"
+    "@tiptap/extension-heading": "npm:3.35.3"
+    "@tiptap/extension-horizontal-rule": "npm:3.35.3"
+    "@tiptap/extension-italic": "npm:3.35.3"
+    "@tiptap/extension-link": "npm:3.35.3"
+    "@tiptap/extension-list": "npm:3.35.3"
+    "@tiptap/extension-list-item": "npm:3.35.3"
+    "@tiptap/extension-list-keymap": "npm:3.35.3"
+    "@tiptap/extension-ordered-list": "npm:3.35.3"
+    "@tiptap/extension-paragraph": "npm:3.35.3"
+    "@tiptap/extension-strike": "npm:3.35.3"
+    "@tiptap/extension-text": "npm:3.35.3"
+    "@tiptap/extension-underline": "npm:3.35.3"
+    "@tiptap/extensions": "npm:3.35.3"
+    "@tiptap/pm": "npm:3.35.3"
+  checksum: 10c0/601ad4e84ddcc7bace5f82eb36450fbf4871fb916fe8c9b92439a20698d17346cfbe2dd08dd6988a7e167fcb3120668fe843fb9e10fe973e07aabb2592fb732b
+  languageName: node
+  linkType: hard
+
 "@tiptap/suggestion@npm:^3.31.3":
   version: 3.31.3
   resolution: "@tiptap/suggestion@npm:3.31.3"
@@ -4943,6 +5234,26 @@ __metadata:
     "@tiptap/extension-floating-menu":
       optional: true
   checksum: 10c0/04f8339217393016fabecdb0b04f5b731182ad08590bf514827e3dadd2dc586d6a10e3473bc810792ecde66f9fe1d3f973ff5a2777b9af8178863ae2b0b24be6
+  languageName: node
+  linkType: hard
+
+"@tiptap/vue-3@npm:^3.35.3":
+  version: 3.35.3
+  resolution: "@tiptap/vue-3@npm:3.35.3"
+  dependencies:
+    "@tiptap/extension-bubble-menu": "npm:3.35.3"
+    "@tiptap/extension-floating-menu": "npm:3.35.3"
+  peerDependencies:
+    "@floating-ui/dom": ^1.0.0
+    "@tiptap/core": 3.35.3
+    "@tiptap/pm": 3.35.3
+    vue: ^3.0.0
+  dependenciesMeta:
+    "@tiptap/extension-bubble-menu":
+      optional: true
+    "@tiptap/extension-floating-menu":
+      optional: true
+  checksum: 10c0/be14decf6d2fb36d862ede9091f3285dd63e7dd8d0e4f681b52cf153bea16f3871bc5ee77999ad25e192e054a08c0bbcc9adaa8411598f21d0e11170756552c4
   languageName: node
   linkType: hard
 
@@ -13138,6 +13449,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"prosemirror-changeset@npm:^2.4.4":
+  version: 2.4.7
+  resolution: "prosemirror-changeset@npm:2.4.7"
+  dependencies:
+    prosemirror-transform: "npm:^1.0.0"
+  checksum: 10c0/906c51806b242ef1e8f45fa8204b33a7e819f3c536f7b5a9c17d8b535170720c97dab0a8757ba41862b24a250c6bfd00fe75e3d6935ce1acb8d9d3f66700e81d
+  languageName: node
+  linkType: hard
+
 "prosemirror-commands@npm:^1.7.1, prosemirror-commands@npm:^1.7.2":
   version: 1.7.2
   resolution: "prosemirror-commands@npm:1.7.2"
@@ -13289,6 +13609,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"prosemirror-transform@npm:^1.13.0":
+  version: 1.13.0
+  resolution: "prosemirror-transform@npm:1.13.0"
+  dependencies:
+    prosemirror-model: "npm:^1.21.0"
+  checksum: 10c0/cd03385e6c1e54d0d79b27db8abd6c351a182ab0ebed50fb11268fd1e2e9d105c71130505a9660462ee5d76a21f3d2f742dd1e8671bfec0bc60a9801e538cee9
+  languageName: node
+  linkType: hard
+
 "prosemirror-view@npm:^1.0.0, prosemirror-view@npm:^1.1.0, prosemirror-view@npm:^1.27.0, prosemirror-view@npm:^1.41.4, prosemirror-view@npm:^1.42.3":
   version: 1.42.6
   resolution: "prosemirror-view@npm:1.42.6"
@@ -13308,6 +13637,17 @@ __metadata:
     prosemirror-state: "npm:^1.0.0"
     prosemirror-transform: "npm:^1.1.0"
   checksum: 10c0/fae3947fec39e2b274bd10e46a2f3b671708e133dc2cc1fb2af0bd97576abd941bbdcc9dc240adf8b34dd0420a020a4006293450fc9c76e2578dba65de6dd9dc
+  languageName: node
+  linkType: hard
+
+"prosemirror-view@npm:^1.42.6":
+  version: 1.44.4
+  resolution: "prosemirror-view@npm:1.44.4"
+  dependencies:
+    prosemirror-model: "npm:^1.25.12"
+    prosemirror-state: "npm:^1.0.0"
+    prosemirror-transform: "npm:^1.13.0"
+  checksum: 10c0/6409b04ab56883efc39ba245d93157e4dac661af3ebe38b61a2586a9b40111bb7fd01d5a02fbaaad59af4f376b404533681b11221a84afe3bd62cad7894af56c
   languageName: node
   linkType: hard
 
@@ -13891,9 +14231,9 @@ __metadata:
     "@tailwindcss/forms": "npm:^0.5.11"
     "@tailwindcss/postcss": "npm:^4.3.3"
     "@tailwindcss/vite": "npm:^4.3.3"
-    "@tiptap/pm": "npm:^3.31.3"
-    "@tiptap/starter-kit": "npm:^3.31.3"
-    "@tiptap/vue-3": "npm:^3.31.3"
+    "@tiptap/pm": "npm:^3.35.3"
+    "@tiptap/starter-kit": "npm:^3.35.3"
+    "@tiptap/vue-3": "npm:^3.35.3"
     "@types/humanize-duration": "npm:^3.27.4"
     "@types/js-cookie": "npm:^3.0.6"
     "@types/leaflet": "npm:^1.9.22"
