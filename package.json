@@ -17,7 +17,9 @@
     "e2e:down": "docker compose -f tests/e2e/docker-compose.e2e.yml down",
     "e2e:serve": "node tests/e2e/support/check-api.mjs && yarn codegen && nuxt generate && serve -s .output/public -l 3100 --no-port-switching",
     "test:e2e": "playwright test --project=core",
-    "test:e2e:external": "playwright test --project=external",
+    "test:e2e:external": "playwright test --project=cloudflare --project=square",
+    "test:e2e:cloudflare": "playwright test --project=cloudflare",
+    "test:e2e:square": "playwright test --project=square",
     "test:e2e:all": "playwright test",
     "test:unit": "vitest",
     "pr": "yarn lint:tsc && yarn lint:js && yarn prettier:check && yarn test:unit --coverage --watch=false"
