@@ -26,14 +26,25 @@ export default defineConfig<{ blockOutside: boolean }>({
       use: { ...devices['Desktop Chrome'], blockOutside: true }
     },
     {
-      name: 'reachable',
-      testDir: './tests/e2e/external',
-      testMatch: 'reachable.setup.ts'
+      name: 'cloudflare-reachable',
+      testMatch: 'external/reachable.setup.ts',
+      grep: /Cloudflare/
     },
     {
-      name: 'external',
-      testDir: './tests/e2e/external',
-      dependencies: ['reachable'],
+      name: 'cloudflare',
+      testMatch: 'external/cloudflare.e2e.ts',
+      dependencies: ['cloudflare-reachable'],
+      use: { ...devices['Desktop Chrome'] }
+    },
+    {
+      name: 'square-reachable',
+      testMatch: 'external/reachable.setup.ts',
+      grep: /Square/
+    },
+    {
+      name: 'square',
+      testMatch: 'external/square.e2e.ts',
+      dependencies: ['square-reachable'],
       use: { ...devices['Desktop Chrome'] }
     }
   ],

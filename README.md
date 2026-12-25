@@ -58,9 +58,11 @@ To run E2E tests:
 
 All E2E tests run in parallel at present, so bear this in mind when writing tests!
 
+To start a test logged in, use `pageFor(users.someone)`. It logs in through the API, so only the Cloudflare tests use the login form.
+
 Playwright advises against testing anything you don't control, but we do this to a minimal extent with **Cloudflare** (to test/handle Turnstile) and **Square** (to test payments, because this is so important). These live in `tests/e2e/external`, and are run during CI/CD but are **disabled locally by default**, though they can be run manually:
 
-- `yarn test:e2e:cloudflare` will run Cloudflare tests
+- `yarn test:e2e:cloudflare` will run Cloudflare tests: login, registration, password reset and resending the activation email
 - `yarn test:e2e:square` will run Square tests
   - This will require a `SQUARE_ACCESS_TOKEN`, `SQUARE_LOC_ID` & `SQUARE_APP_ID` (see `.env.example`)
 - `yarn test:e2e:external` will run them both

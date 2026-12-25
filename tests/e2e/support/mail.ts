@@ -28,8 +28,9 @@ export async function linkFromEmail({
     for (const { ID, Created } of messages) {
       if (new Date(Created) < since) continue;
       const { HTML } = await getJson(`message/${ID}`);
-      for (const [, href] of HTML.matchAll(/href="([^"]+)"/g)) {
-        const path = URL.canParse(href) && new URL(href).pathname;
+      // Some emails show the link as plain text
+      for (const [link] of HTML.matchAll(/https?:\/\/[^\s"<]+/g)) {
+        const path = URL.canParse(link) && new URL(link).pathname;
         if (path && path.startsWith(pathPrefix)) return path;
       }
     }
