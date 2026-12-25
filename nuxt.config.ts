@@ -6,11 +6,9 @@ import tailwindcss from '@tailwindcss/vite';
 // Define CSS Files to Bundle
 const cssFiles = [
   '@fortawesome/fontawesome-svg-core/styles.css',
-  'leaflet/dist/leaflet.css'
+  'leaflet/dist/leaflet.css',
+  '@/assets/css/main.css'
 ];
-
-// If we are NOT testing (cypress), we push the app styles
-if (process.env.MODE !== 'test') cssFiles.push('@/assets/css/main.css');
 
 export default defineNuxtConfig({
   // Enable experimental features

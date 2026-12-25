@@ -2,6 +2,7 @@ import unusedImports from 'eslint-plugin-unused-imports';
 import eslintConfigPrettier from 'eslint-config-prettier';
 import parser from 'vue-eslint-parser';
 import pluginVue from 'eslint-plugin-vue';
+import playwright from 'eslint-plugin-playwright';
 
 export default [
   {
@@ -34,6 +35,15 @@ export default [
     },
 
     files: ['**/*.ts', '**/*.js', '**/*.vue']
+  },
+  {
+    ...playwright.configs['flat/recommended'],
+    files: ['tests/e2e/**/*.e2e.ts'],
+    rules: {
+      ...playwright.configs['flat/recommended'].rules,
+      // The card tests are skipped when there are no Square sandbox details
+      'playwright/no-skipped-test': ['warn', { allowConditional: true }]
+    }
   },
   eslintConfigPrettier
 ];

@@ -15,20 +15,30 @@ export async function retrieveDetailsForTicket(
 ): Promise<IMutateTicketCheckInStateReturn> {
   let booking;
 
-  if (performanceId) {
-    const result = await waitForQuery(
-      useBoxOfficePerformanceBookingQuery({
-        bookingReference,
-        performanceId
-      })
-    );
+  try {
+    if (performanceId) {
+      const result = await waitForQuery(
+        useBoxOfficePerformanceBookingQuery({
+          bookingReference,
+          performanceId
+        })
+      );
 
-    booking = result.data.performance?.bookings.edges[0]?.node ?? undefined;
-  } else {
-    const result = await waitForQuery(
-      useAdminBookingLookupQuery({ reference: bookingReference })
-    );
-    booking = result.data.bookings?.edges[0]?.node ?? undefined;
+      booking = result.data.performance?.bookings.edges[0]?.node ?? undefined;
+    } else {
+      const result = await waitForQuery(
+        useAdminBookingLookupQuery({ reference: bookingReference })
+      );
+      booking = result.data.bookings?.edges[0]?.node ?? undefined;
+    }
+  } catch (e) {
+    silentErrorHandler(e);
+    return {
+      booking: undefined,
+      ticket: undefined,
+      error: 'Unable to look up this ticket',
+      message: undefined
+    };
   }
 
   const ticket = booking?.tickets?.find((ticket) => ticket.id == ticketId);
@@ -165,18 +175,23 @@ export async function handleTicketScan(
 
   // If we got an don't have a booking, attempt to load the booking and ticket information from outside the specific performance to allow the user to interrogate
   if (!response.booking) {
-    const result = await waitForQuery(
-      useAdminBookingLookupQuery({
-        reference: bookingReference
-      })
-    );
-
-    if (result.data?.bookings?.edges.length) {
-      // @ts-expect-error
-      response.booking = result.data?.bookings?.edges[0]?.node || undefined;
-      response.ticket = response.booking?.tickets?.find(
-        (ticket) => ticket.id === ticketIds[0]
+    try {
+      const result = await waitForQuery(
+        useAdminBookingLookupQuery({
+          reference: bookingReference
+        })
       );
+
+      if (result.data?.bookings?.edges.length) {
+        // @ts-expect-error
+        response.booking = result.data?.bookings?.edges[0]?.node || undefined;
+        response.ticket = response.booking?.tickets?.find(
+          (ticket) => ticket.id === ticketIds[0]
+        );
+      }
+    } catch (e) {
+      // This lookup is only a bonus, so keep the response we already have
+      silentErrorHandler(e);
     }
   }
 

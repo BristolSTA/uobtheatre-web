@@ -1,3 +1,5 @@
+name: uobtheatre-devcontainer
+
 services:
   uobtheatre-web:
     build:
@@ -8,6 +10,8 @@ services:
       - '3000:3000'
     volumes:
       - ..:/workspace/uobtheatre-web:cached
+    extra_hosts:
+      - 'host.docker.internal:host-gateway'
 
   uobtheatre-api:
     image: 'ghcr.io/bristolsta/api-dev:latest'

@@ -1,0 +1,48 @@
+name: uobtheatre-e2e
+
+services:
+  api:
+    image: ${E2E_API_IMAGE:-ghcr.io/bristolsta/api-dev:latest}
+    platform: linux/amd64
+    ports: ['9100:8000']
+    environment:
+      POSTGRES_DB: uobtheatre_e2e
+      POSTGRES_PORT: 5432
+      POSTGRES_HOST: postgres
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      DJANGO_SETTINGS_MODULE: config.settings.local
+      BASE_URL: http://localhost:9100
+      EMAIL_BACKEND: django.core.mail.backends.smtp.EmailBackend
+      EMAIL_HOST: mailpit
+      EMAIL_PORT: 1025
+      SQUARE_ENVIRONMENT: SANDBOX
+      SQUARE_ACCESS_TOKEN: ${SQUARE_ACCESS_TOKEN:-}
+      SQUARE_LOCATION: ${SQUARE_LOC_ID:-}
+    command: /bin/sh -c "/start --single-seed-e2e"
+    depends_on:
+      postgres: { condition: service_healthy }
+      mailpit: { condition: service_started }
+    healthcheck:
+      test: ['CMD-SHELL', 'curl -so /dev/null http://localhost:8000/graphql/']
+      interval: 2s
+      timeout: 5s
+      retries: 60
+
+  mailpit:
+    image: axllent/mailpit:v1.27
+    ports: ['8125:8025']
+
+  postgres:
+    image: postgres:16
+    ports: ['5433:5432']
+    environment:
+      POSTGRES_DB: uobtheatre_e2e
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    tmpfs: [/var/lib/postgresql/data]
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres']
+      interval: 2s
+      timeout: 5s
+      retries: 30

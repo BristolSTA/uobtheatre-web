@@ -1,6 +1,6 @@
 import { config } from '@vue/test-utils';
 import { NuxtLinkStub } from './stubs';
-import { vi } from 'vitest';
+import { afterAll, vi } from 'vitest';
 import path from 'path';
 
 // Loads testing environment settings
@@ -40,3 +40,7 @@ config.global.stubs = {
 config.global.components = {
   NuxtLink: NuxtLinkStub
 };
+
+// SweetAlert2 uses the window 10ms after opening a pop-up, and can't be told not to.
+// Wait for that before Vitest removes the window at the end of each test file.
+afterAll(() => new Promise((resolve) => setTimeout(resolve, 20)));

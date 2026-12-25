@@ -23,10 +23,14 @@ export default function <T>(
 
   if (queryParameter.value) {
     loading.value = true;
-    loaderCallback(queryParameter.value).then((result) => {
-      value.value = result;
-      loading.value = false;
-    });
+    loaderCallback(queryParameter.value)
+      .then((result) => {
+        value.value = result;
+      })
+      .catch(silentErrorHandler)
+      .finally(() => {
+        loading.value = false;
+      });
   }
 
   watch(value, (newValue) => {

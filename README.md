@@ -45,12 +45,28 @@ yarn test:unit
 
 Add `--watch` to automatically re-run tests as you change files
 
-### End-to-end tests
+### End-to-End tests
 
-Start the server with `yarn beforetest:e2e:local` (for testing with the local docker live api).
+E2E tests examine the site in a real browser against a testing API instance. We use [Playwright](https://playwright.dev/docs/intro) for this, which is awesome.
 
-Then run:
+To run E2E tests:
 
-```
-yarn test:e2e:silent
-```
+1. Stop `yarn dev` if it is running, because both use the same build folder.
+2. Start the test stack: `yarn e2e:up`
+3. Run the tests: `yarn test:e2e` (which runs all tests in `tests/e2e/core`)
+4. When you have finished, stop the stack: `yarn e2e:down`
+
+All E2E tests run in parallel at present, so bear this in mind when writing tests!
+
+To start a test logged in, use `pageFor(users.someone)`. It logs in through the API, so only the Cloudflare tests use the login form.
+
+Playwright advises against testing anything you don't control, but we do this to a minimal extent with **Cloudflare** (to test/handle Turnstile) and **Square** (to test payments, because this is so important). These live in `tests/e2e/external`, and are run during CI/CD but are **disabled locally by default**, though they can be run manually:
+
+- `yarn test:e2e:cloudflare` will run Cloudflare tests: login, registration, password reset and resending the activation email
+- `yarn test:e2e:square` will run Square tests
+  - This will require a `SQUARE_ACCESS_TOKEN`, `SQUARE_LOC_ID` & `SQUARE_APP_ID` (see `.env.example`)
+- `yarn test:e2e:external` will run them both
+
+### Two-Lane CI/CD
+
+When making changes to both the Web & API as part of one feature, use the same branch name on both repositories. This will cause GitHub to run checks against two versions of the API: that of your target (e.g. `develop`) and that of your API changes. PRs will still refuse to merge until their target version passes, but this will give you an indication of it that job will pass once the API PR is merged.
