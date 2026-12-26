@@ -4,6 +4,7 @@ import { jwtDecode, type JwtPayload } from 'jwt-decode';
 import {
   useLoginMutationMutation,
   useRefreshTokenMutationMutation,
+  useRevokeTokenMutationMutation,
   LoadUserDetailsDocument,
   type AuthUserDetailsFragment,
   type LoadUserDetailsQuery,
@@ -179,12 +180,12 @@ const useAuthStore = defineStore('auth', {
       remember: boolean | undefined = undefined
     ) {
       const runtimeConfig = useRuntimeConfig();
-      const rememberLengthDays = 365;
+      const rememberLengthDays = 30; // Matches how long the API accepts an unused refresh token for
 
-      // If the user wants to be remembered, we'll store a cookie to remember this preference
-      if (remember) {
+      // If the user wants to be remembered, we'll store a cookie to remember this preference (or renew it, if they've already told us)
+      if (remember ?? this.isRemembering()) {
         cookie.set(runtimeConfig.public.auth.rememberKey, 'true', {
-          expires: remember ? rememberLengthDays : undefined,
+          expires: rememberLengthDays,
           sameSite: 'Strict'
         });
       } else if (
@@ -195,11 +196,29 @@ const useAuthStore = defineStore('auth', {
         cookie.remove(runtimeConfig.public.auth.rememberKey);
       }
 
-      // Finally, we'll set a cookie with the refresh token. If the user wants to be remembered, we'll make this expire in 1 year, otherwise it will expire with the session
+      // Finally, we'll set a cookie with the refresh token. If the user wants to be remembered, we'll make this expire in 30 days, otherwise it will expire with the session
       cookie.set(runtimeConfig.public.auth.refreshTokenKey, refreshToken, {
         expires: this.isRemembering() ? rememberLengthDays : undefined,
-        sameSite: 'Strict'
+        sameSite: 'Strict',
+        secure: window.location.protocol === 'https:' // Local development uses HTTP
       });
+    },
+
+    /**
+     * Tells the API to stop accepting the given refresh token
+     *
+     * @param refreshToken The refresh token
+     */
+    async revokeRefreshToken(refreshToken: string) {
+      try {
+        const { mutate } = useRevokeTokenMutationMutation({
+          variables: { refreshToken }
+        });
+        await mutate();
+      } catch (error) {
+        // The user is still logged out on this device
+        console.error('Error revoking refresh token:', error);
+      }
     },
 
     /**
@@ -219,6 +238,10 @@ const useAuthStore = defineStore('auth', {
 
       // Clear refresh timeout
       if (refreshTimer) clearTimeout(refreshTimer);
+
+      // Revoke the refresh token, so that any copies of it stop working too. This isn't awaited, so a slow connection can't hold up the logout
+      const refreshToken = this.getRefreshToken();
+      if (refreshToken) this.revokeRefreshToken(refreshToken);
 
       // Remove cookies
       cookie.remove(runtimeConfig.public.auth.refreshTokenKey); // Remove fresh token cookie
