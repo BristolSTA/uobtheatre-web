@@ -1,0 +1,5 @@
+mutation revokeTokenMutation($refreshToken: String!) {
+  revokeToken(refreshToken: $refreshToken) {
+    success
+  }
+}
